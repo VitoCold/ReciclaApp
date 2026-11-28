@@ -4,7 +4,7 @@ namespace ReciclaApp.Services;
 
 public static class GiraEnvironment
 {
-    public static string Name { get; } = (ReadMetadata("GiraEnvironment") ?? "DEV").ToUpperInvariant();
+    public static string Name { get; } = (ReadMetadata("GiraEnvironment") ?? throw new InvalidOperationException("Falta el ambiente de compilación GIRA.")).ToUpperInvariant();
     public static Uri ApiBaseUri { get; } = CreateBaseUri();
 
     public static string DisplayName => Name switch
