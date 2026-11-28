@@ -18,7 +18,31 @@ public interface IFileStorageService
         CancellationToken cancellationToken = default);
 }
 
-public sealed class LocalFileStorageService(IWebHostEnvironment environment) : IFileStorageService
+public sealed record EvidenceStoragePaths(string RootPath)
+{
+    public string UploadsPath => Path.Combine(RootPath, "uploads");
+
+    public static EvidenceStoragePaths FromConfiguration(
+        IConfiguration configuration,
+        IWebHostEnvironment environment)
+    {
+        var root = configuration["Storage:RootPath"];
+        if (string.IsNullOrWhiteSpace(root))
+        {
+            if (!environment.IsDevelopment())
+                throw new InvalidOperationException("Configure Storage__RootPath con una ruta absoluta de almacenamiento de evidencias.");
+
+            root = environment.WebRootPath ?? Path.Combine(environment.ContentRootPath, "wwwroot");
+        }
+
+        if (!Path.IsPathFullyQualified(root))
+            throw new InvalidOperationException("Storage:RootPath debe ser una ruta absoluta.");
+
+        return new EvidenceStoragePaths(Path.GetFullPath(root));
+    }
+}
+
+public sealed class LocalFileStorageService(EvidenceStoragePaths paths) : IFileStorageService
 {
     public async Task<StoredFile> SaveAsync(
         Stream content,
@@ -29,8 +53,11 @@ public sealed class LocalFileStorageService(IWebHostEnvironment environment) : I
         var safeFileName = Path.GetFileName(fileName);
         var storedName = $"{Guid.NewGuid():N}_{safeFileName}";
         var normalizedFolder = folder.Replace('\\', '/').Trim('/');
-        var root = environment.WebRootPath ?? Path.Combine(environment.ContentRootPath, "wwwroot");
-        var directory = Path.Combine(root, normalizedFolder.Replace('/', Path.DirectorySeparatorChar));
+        if (!normalizedFolder.StartsWith("uploads/", StringComparison.Ordinal) ||
+            normalizedFolder.Split('/').Any(segment => segment is "." or ".." || string.IsNullOrWhiteSpace(segment)))
+            throw new ArgumentException("Carpeta de evidencias inválida.", nameof(folder));
+
+        var directory = Path.Combine(paths.RootPath, normalizedFolder.Replace('/', Path.DirectorySeparatorChar));
         Directory.CreateDirectory(directory);
 
         var fullPath = Path.Combine(directory, storedName);
