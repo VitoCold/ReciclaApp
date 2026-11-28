@@ -25,6 +25,8 @@ namespace ReciclaApp
         public AppShell()
         {
             InitializeComponent();
+            AppNameLabel.Text = GiraEnvironment.Name == "PRD" ? "GIRA" : $"GIRA {GiraEnvironment.Name}";
+            AppEnvironmentLabel.Text = GiraEnvironment.Name == "PRD" ? "Gestión de residuos" : GiraEnvironment.DisplayName;
             RegistrarRutas();
             Loaded += OnShellLoaded;
             Navigated += OnShellNavigated;
