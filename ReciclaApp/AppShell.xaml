@@ -20,8 +20,8 @@
                     <Label Text="♻" FontSize="19" HorizontalOptions="Center" VerticalOptions="Center" />
                 </Border>
                 <VerticalStackLayout Spacing="0" VerticalOptions="Center">
-                    <Label Text="ReciclaApp" TextColor="White" FontSize="18" FontAttributes="Bold" />
-                    <Label Text="Gestión de residuos" TextColor="#D7E9FA" FontSize="11" />
+                    <Label x:Name="AppNameLabel" Text="GIRA" TextColor="White" FontSize="18" FontAttributes="Bold" />
+                    <Label x:Name="AppEnvironmentLabel" Text="Gestión de residuos" TextColor="#D7E9FA" FontSize="11" />
                 </VerticalStackLayout>
             </HorizontalStackLayout>
             <BoxView Grid.Row="1" HeightRequest="1" BackgroundColor="#3B7BB7" Margin="0,18,0,0" />
