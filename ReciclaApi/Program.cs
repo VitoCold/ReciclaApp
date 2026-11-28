@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
 using Microsoft.IdentityModel.Tokens;
 using ReciclaApi.Application.Security;
 using ReciclaApi.Application.Services;
@@ -116,6 +117,8 @@ builder.Services.AddScoped<IRegistroRepository, RegistroRepository>();
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<IPasswordService, PasswordService>();
 builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
+var evidencePaths = EvidenceStoragePaths.FromConfiguration(builder.Configuration, builder.Environment);
+builder.Services.AddSingleton(evidencePaths);
 builder.Services.AddScoped<IFileStorageService, LocalFileStorageService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ICatalogoService, CatalogoService>();
@@ -141,6 +144,9 @@ builder.Services.AddScoped<RetiroConciliacionSchemaInitializer>();
 builder.Services.AddScoped<DevelopmentDataSeeder>();
 
 var app = builder.Build();
+
+// Ensure the configured evidence directory exists before accepting requests.
+Directory.CreateDirectory(evidencePaths.UploadsPath);
 
 using (var scope = app.Services.CreateScope())
 {
@@ -168,7 +174,14 @@ else
     app.UseHttpsRedirection();
 }
 
-app.UseStaticFiles();
+// Preserve existing /uploads URLs while serving only the evidence subdirectory.
+var evidenceFileProvider = new PhysicalFileProvider(evidencePaths.UploadsPath);
+app.Lifetime.ApplicationStopped.Register(evidenceFileProvider.Dispose);
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = evidenceFileProvider,
+    RequestPath = "/uploads"
+});
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
