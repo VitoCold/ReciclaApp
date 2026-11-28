@@ -20,6 +20,12 @@
                 <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
                     <Label Text="Gestión de Residuos" Style="{StaticResource PageTitle}" HorizontalTextAlignment="Center" />
                     <Label Text="Registro y control de residuos sólidos" Style="{StaticResource MutedText}" HorizontalTextAlignment="Center" />
+                    <Label x:Name="AmbienteLabel"
+                           FontSize="12"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource ColorWarning}"
+                           HorizontalTextAlignment="Center"
+                           IsVisible="False" />
                 </VerticalStackLayout>
 
                 <VerticalStackLayout Spacing="14">
