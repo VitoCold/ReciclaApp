@@ -10,6 +10,8 @@ public partial class LoginPage : ContentPage
     public LoginPage()
     {
         InitializeComponent();
+        AmbienteLabel.Text = GiraEnvironment.DisplayName;
+        AmbienteLabel.IsVisible = GiraEnvironment.Name != "PRD";
     }
 
     private async void OnLoginClicked(object sender, EventArgs e) => await LoginAsync();
