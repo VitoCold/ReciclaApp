@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:config="clr-namespace:ReciclaApp"
              x:Class="ReciclaApp.Pages.LoginPage"
              Style="{StaticResource BasePage}"
              Shell.NavBarIsVisible="False">
@@ -20,6 +21,7 @@
                 <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
                     <Label Text="Gestión de Residuos" Style="{StaticResource PageTitle}" HorizontalTextAlignment="Center" />
                     <Label Text="Registro y control de residuos sólidos" Style="{StaticResource MutedText}" HorizontalTextAlignment="Center" />
+                    <Label Text="{x:Static config:GiraEnvironment.DisplayLabel}" TextColor="#854D0E" BackgroundColor="#FEF3C7" FontAttributes="Bold" FontSize="12" Padding="8,4" HorizontalOptions="Center" />
                 </VerticalStackLayout>
 
                 <VerticalStackLayout Spacing="14">
