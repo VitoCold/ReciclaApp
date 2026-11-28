@@ -19,7 +19,7 @@ public sealed class AuthSessionService(
     IReciclaApiClient apiClient,
     ILogger<AuthSessionService> logger) : IAuthSessionService
 {
-    private const string SessionTokenKey = "recicla_access_token";
+    private static readonly string SessionTokenKey = $"recicla_access_token_{GiraEnvironment.Name}";
 
     public UsuarioDto? CurrentUser { get; private set; }
     public bool IsAuthenticated => CurrentUser is not null;
