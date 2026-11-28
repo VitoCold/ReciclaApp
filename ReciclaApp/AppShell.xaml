@@ -3,6 +3,7 @@
     x:Class="ReciclaApp.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:config="clr-namespace:ReciclaApp"
     xmlns:pages="clr-namespace:ReciclaApp.Pages"
     Title="ReciclaApp"
     Shell.NavBarIsVisible="False"
@@ -20,7 +21,7 @@
                     <Label Text="♻" FontSize="19" HorizontalOptions="Center" VerticalOptions="Center" />
                 </Border>
                 <VerticalStackLayout Spacing="0" VerticalOptions="Center">
-                    <Label Text="ReciclaApp" TextColor="White" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="{x:Static config:GiraEnvironment.DisplayLabel}" TextColor="White" FontSize="18" FontAttributes="Bold" />
                     <Label Text="Gestión de residuos" TextColor="#D7E9FA" FontSize="11" />
                 </VerticalStackLayout>
             </HorizontalStackLayout>

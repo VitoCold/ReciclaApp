@@ -24,6 +24,35 @@
 		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
 	</PropertyGroup>
 
+	<!-- El ambiente es independiente de Debug/Release. Release apunta a E2E, nunca a PRD por defecto. -->
+	<PropertyGroup>
+		<GiraEnvironment Condition="'$(GiraEnvironment)' == '' And '$(Configuration)' == 'Debug'">DEV</GiraEnvironment>
+		<GiraEnvironment Condition="'$(GiraEnvironment)' == ''">E2E</GiraEnvironment>
+		<GiraCleartext>false</GiraCleartext>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(GiraEnvironment)' == 'DEV'">
+		<DefineConstants>$(DefineConstants);GIRA_DEV</DefineConstants>
+		<ApplicationTitle>GIRA DEV</ApplicationTitle>
+		<ApplicationId>com.contugas.gira.dev</ApplicationId>
+		<GiraCleartext>true</GiraCleartext>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(GiraEnvironment)' == 'E2E'">
+		<DefineConstants>$(DefineConstants);GIRA_E2E</DefineConstants>
+		<ApplicationTitle>GIRA E2E</ApplicationTitle>
+		<ApplicationId>com.contugas.gira.e2e</ApplicationId>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(GiraEnvironment)' == 'PRD'">
+		<ApplicationTitle>GIRA</ApplicationTitle>
+		<ApplicationId>com.contugas.gira</ApplicationId>
+	</PropertyGroup>
+	<PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
+		<AndroidManifestPlaceholders>$(AndroidManifestPlaceholders);giraCleartext=$(GiraCleartext)</AndroidManifestPlaceholders>
+	</PropertyGroup>
+	<Target Name="ValidateGiraEnvironment" BeforeTargets="PrepareForBuild">
+		<Error Condition="'$(GiraEnvironment)' != 'DEV' And '$(GiraEnvironment)' != 'E2E' And '$(GiraEnvironment)' != 'PRD'" Text="GiraEnvironment debe ser DEV, E2E o PRD." />
+		<Error Condition="'$(GiraEnvironment)' == 'PRD'" Text="PRD no está habilitado: falta definir y validar la URL de producción." />
+	</Target>
+
 	<ItemGroup>
 		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
 		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />
