@@ -48,7 +48,7 @@
 
 	<ItemGroup>
 		<AssemblyMetadata Include="GiraEnvironment" Value="$(GiraEnvironment)" />
-		<AssemblyMetadata Include="GiraApiBaseUrl" Value="$(GiraApiBaseUrl)" />
+		<AssemblyMetadata Include="GiraApiBaseUrl" Value="$(GiraApiBaseUrl)" Condition="'$(GiraApiBaseUrl)' != ''" />
 	</ItemGroup>
 
 	<Target Name="ValidateGiraEnvironment" BeforeTargets="PrepareForBuild">
