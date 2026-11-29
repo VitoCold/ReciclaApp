@@ -7,14 +7,15 @@
 
     <Grid RowDefinitions="Auto,*">
         <Grid Style="{StaticResource AppHeader}" ColumnDefinitions="Auto,*,Auto,Auto">
-            <Label Text="☰" TextColor="White" FontSize="24" VerticalOptions="Center">
-                <Label.GestureRecognizers>
+            <Border  Style="{StaticResource HeaderAction}" SemanticProperties.Description="Abrir menú">
+                <Border.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnMenuTapped" />
-                </Label.GestureRecognizers>
-            </Label>
+                </Border.GestureRecognizers>
+                <Image Source="gira_menu.png" Aspect="AspectFit" />
+            </Border>
 
             <HorizontalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
-                <Label Text="📅" FontSize="14" />
+                <Image Source="gira_calendar_white.png" WidthRequest="18" HeightRequest="18" VerticalOptions="Center" />
                 <Label x:Name="FechaHeaderLabel"
                        Text="--/--/----"
                        TextColor="White"
@@ -27,23 +28,14 @@
                    Text="Usuario"
                    TextColor="White"
                    FontSize="13"
-                   VerticalOptions="Center" />
+                   VerticalOptions="Center"  MaximumWidthRequest="76" LineBreakMode="TailTruncation" />
 
-            <Border Grid.Column="3"
-                    WidthRequest="30"
-                    HeightRequest="30"
-                    BackgroundColor="#DDEEFF"
-                    Stroke="Transparent">
+            <Border Grid.Column="3" Style="{StaticResource HeaderProfile}" SemanticProperties.Description="Perfil de usuario">
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnPerfilTapped" />
                 </Border.GestureRecognizers>
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="15" />
-                </Border.StrokeShape>
-                <Label Text="👤"
-                       FontSize="14"
-                       HorizontalOptions="Center"
-                       VerticalOptions="Center" />
+                
+                <Image Source="gira_user.png" Aspect="AspectFit" />
             </Border>
         </Grid>
 

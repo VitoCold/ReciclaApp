@@ -7,26 +7,24 @@
 
     <Grid RowDefinitions="Auto,*">
         <Grid Style="{StaticResource AppHeader}" ColumnDefinitions="Auto,*,Auto">
-            <Label Text="☰" TextColor="White" FontSize="24" VerticalOptions="Center">
-                <Label.GestureRecognizers>
+            <Border  Style="{StaticResource HeaderAction}" SemanticProperties.Description="Abrir menú">
+                <Border.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnMenuTapped" />
-                </Label.GestureRecognizers>
-            </Label>
+                </Border.GestureRecognizers>
+                <Image Source="gira_menu.png" Aspect="AspectFit" />
+            </Border>
 
             <VerticalStackLayout Grid.Column="1" Spacing="0" VerticalOptions="Center">
                 <Label Text="Monitoreo" Style="{StaticResource HeaderTitle}" />
                 <Label Text="Actividad reciente" TextColor="#D7E9FA" FontSize="10" />
             </VerticalStackLayout>
 
-            <Label Grid.Column="2"
-                   Text="⟳"
-                   TextColor="White"
-                   FontSize="22"
-                   VerticalOptions="Center">
-                <Label.GestureRecognizers>
+            <Border Grid.Column="2" Style="{StaticResource HeaderAction}" SemanticProperties.Description="Actualizar">
+                <Border.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnActualizarTapped" />
-                </Label.GestureRecognizers>
-            </Label>
+                </Border.GestureRecognizers>
+                <Image Source="gira_refresh.png" Aspect="AspectFit" />
+            </Border>
         </Grid>
 
         <Grid Grid.Row="1" Padding="16,16,16,22" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="12">

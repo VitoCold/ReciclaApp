@@ -6,13 +6,14 @@
              Shell.NavBarIsVisible="False">
     <Grid RowDefinitions="Auto,*">
         <Grid Style="{StaticResource AppHeader}" ColumnDefinitions="Auto,*,Auto">
-            <Label Text="☰" TextColor="White" FontSize="24" VerticalOptions="Center">
-                <Label.GestureRecognizers>
+            <Border  Style="{StaticResource HeaderAction}" SemanticProperties.Description="Abrir menú">
+                <Border.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnMenuTapped" />
-                </Label.GestureRecognizers>
-            </Label>
+                </Border.GestureRecognizers>
+                <Image Source="gira_menu.png" Aspect="AspectFit" />
+            </Border>
             <Label Grid.Column="1" Text="Administración" Style="{StaticResource HeaderTitle}" />
-            <Label Grid.Column="2" Text="⚙" TextColor="White" FontSize="18" VerticalOptions="Center" />
+            <Image Grid.Column="2" Source="gira_settings_white.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" />
         </Grid>
 
         <ScrollView Grid.Row="1">

@@ -7,11 +7,12 @@
 
     <Grid RowDefinitions="Auto,*">
         <Grid Style="{StaticResource AppHeader}" ColumnDefinitions="Auto,*">
-            <Label Text="☰" TextColor="White" FontSize="24" VerticalOptions="Center">
-                <Label.GestureRecognizers>
+            <Border  Style="{StaticResource HeaderAction}" SemanticProperties.Description="Abrir menú">
+                <Border.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnMenuTapped" />
-                </Label.GestureRecognizers>
-            </Label>
+                </Border.GestureRecognizers>
+                <Image Source="gira_menu.png" Aspect="AspectFit" />
+            </Border>
             <VerticalStackLayout Grid.Column="1" Spacing="0">
                 <Label Text="Dashboard / Reportes" Style="{StaticResource HeaderTitle}" />
                 <Label Text="Operación, conciliación y cierre documental" TextColor="#D7E9FA" FontSize="10" />

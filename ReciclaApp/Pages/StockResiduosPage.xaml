@@ -7,18 +7,19 @@
 
     <Grid RowDefinitions="Auto,*">
         <Grid Style="{StaticResource AppHeader}" ColumnDefinitions="Auto,*,Auto,Auto">
-            <Label Text="☰" TextColor="White" FontSize="24" VerticalOptions="Center">
-                <Label.GestureRecognizers>
+            <Border  Style="{StaticResource HeaderAction}" SemanticProperties.Description="Abrir menú">
+                <Border.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnMenuTapped" />
-                </Label.GestureRecognizers>
-            </Label>
+                </Border.GestureRecognizers>
+                <Image Source="gira_menu.png" Aspect="AspectFit" />
+            </Border>
             <Label Grid.Column="1" Text="Stock de residuos" Style="{StaticResource HeaderTitle}" />
-            <Label x:Name="UsuarioHeaderLabel" Grid.Column="2" Text="Usuario" TextColor="White" FontSize="12" VerticalOptions="Center" />
-            <Border Grid.Column="3" WidthRequest="30" HeightRequest="30" BackgroundColor="#DDEEFF" Stroke="Transparent" StrokeShape="RoundRectangle 15">
+            <Label x:Name="UsuarioHeaderLabel" Grid.Column="2" Text="Usuario" TextColor="White" FontSize="12" VerticalOptions="Center"  MaximumWidthRequest="76" LineBreakMode="TailTruncation" />
+            <Border Grid.Column="3" Style="{StaticResource HeaderProfile}" SemanticProperties.Description="Perfil de usuario">
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnPerfilTapped" />
                 </Border.GestureRecognizers>
-                <Label Text="👤" FontSize="14" HorizontalOptions="Center" VerticalOptions="Center" />
+                <Image Source="gira_user.png" Aspect="AspectFit" />
             </Border>
         </Grid>
 

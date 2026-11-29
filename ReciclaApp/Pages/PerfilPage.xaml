@@ -7,35 +7,18 @@
 
     <Grid RowDefinitions="Auto,*">
         <Grid Style="{StaticResource AppHeader}" ColumnDefinitions="Auto,*,Auto">
-            <Label Text="☰"
-                   TextColor="White"
-                   FontSize="24"
-                   VerticalOptions="Center">
-                <Label.GestureRecognizers>
+            <Border  Style="{StaticResource HeaderAction}" SemanticProperties.Description="Abrir menú">
+                <Border.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnMenuTapped" />
-                </Label.GestureRecognizers>
-            </Label>
+                </Border.GestureRecognizers>
+                <Image Source="gira_menu.png" Aspect="AspectFit" />
+            </Border>
 
-            <Label Grid.Column="1"
-                   Text="Mi perfil"
-                   TextColor="White"
-                   FontSize="18"
-                   FontAttributes="Bold"
-                   VerticalOptions="Center"
-                   Margin="12,0,0,0" />
+            <Label Grid.Column="1" Text="Mi perfil" Style="{StaticResource HeaderTitle}" />
 
-            <Border Grid.Column="2"
-                    WidthRequest="34"
-                    HeightRequest="34"
-                    BackgroundColor="#DDEEFF"
-                    Stroke="Transparent">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="17" />
-                </Border.StrokeShape>
-                <Label Text="👤"
-                       FontSize="16"
-                       HorizontalOptions="Center"
-                       VerticalOptions="Center" />
+            <Border Grid.Column="2" Style="{StaticResource HeaderProfile}" SemanticProperties.Description="Perfil de usuario">
+                
+                <Image Source="gira_user.png" Aspect="AspectFit" />
             </Border>
         </Grid>
 

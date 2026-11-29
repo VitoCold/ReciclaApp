@@ -16,8 +16,24 @@ public partial class LoginPage : ContentPage
 
     private async void OnPasswordCompleted(object sender, EventArgs e) => await LoginAsync();
 
+    private void OnTogglePasswordClicked(object sender, EventArgs e)
+    {
+        ClaveEntry.IsPassword = !ClaveEntry.IsPassword;
+        ActualizarVisibilidadClave();
+    }
+
+    private void ActualizarVisibilidadClave()
+    {
+        TogglePasswordButton.Source = ClaveEntry.IsPassword ? "gira_eye.png" : "gira_eyeoff.png";
+        SemanticProperties.SetDescription(TogglePasswordButton,
+            ClaveEntry.IsPassword ? "Mostrar contraseña" : "Ocultar contraseña");
+    }
+
     private async Task LoginAsync()
     {
+        if (!LoginButton.IsEnabled)
+            return;
+
         var usuario = UsuarioEntry.Text?.Trim();
         var clave = ClaveEntry.Text;
 
@@ -41,6 +57,8 @@ public partial class LoginPage : ContentPage
 
             logger.LogInformation("Sesión iniciada para {UsuarioId}", response.Usuario.UsuarioId);
             ClaveEntry.Text = string.Empty;
+            ClaveEntry.IsPassword = true;
+            ActualizarVisibilidadClave();
 
             await AppNavigator.IrAControlesGeneracionAsync();
         }
@@ -64,6 +82,7 @@ public partial class LoginPage : ContentPage
         LoginButton.IsEnabled = !busy;
         UsuarioEntry.IsEnabled = !busy;
         ClaveEntry.IsEnabled = !busy;
+        TogglePasswordButton.IsEnabled = !busy;
         LoginActivity.IsVisible = busy;
         LoginActivity.IsRunning = busy;
     }

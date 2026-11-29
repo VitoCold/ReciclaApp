@@ -6,9 +6,10 @@
              Shell.NavBarIsVisible="False">
     <Grid RowDefinitions="Auto,*">
         <Grid Style="{StaticResource AppHeader}" ColumnDefinitions="Auto,*">
-            <Label Text="‹" TextColor="White" FontSize="34" VerticalOptions="Center">
-                <Label.GestureRecognizers><TapGestureRecognizer Tapped="OnBackTapped" /></Label.GestureRecognizers>
-            </Label>
+            <Border  Style="{StaticResource HeaderAction}" SemanticProperties.Description="Volver">
+                <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnBackTapped" /></Border.GestureRecognizers>
+                <Image Source="gira_back.png" Aspect="AspectFit" />
+            </Border>
             <Label Grid.Column="1" Text="Catálogo de residuos" Style="{StaticResource HeaderTitle}" />
         </Grid>
 
