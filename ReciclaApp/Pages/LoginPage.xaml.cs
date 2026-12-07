@@ -12,6 +12,18 @@ public partial class LoginPage : ContentPage
         InitializeComponent();
     }
 
+    // El contenedor XAML define el borde; Android no debe dibujar otro subrayado.
+    private void OnLoginEntryHandlerChanged(object? sender, EventArgs e)
+    {
+#if ANDROID
+        if (sender is Entry entry && entry.Handler?.PlatformView is Android.Widget.EditText nativeEntry)
+        {
+            nativeEntry.BackgroundTintList = Android.Content.Res.ColorStateList.ValueOf(
+                Android.Graphics.Color.Transparent);
+        }
+#endif
+    }
+
     private async void OnLoginClicked(object sender, EventArgs e) => await LoginAsync();
 
     private async void OnPasswordCompleted(object sender, EventArgs e) => await LoginAsync();
