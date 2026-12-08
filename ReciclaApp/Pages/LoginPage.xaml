@@ -7,16 +7,16 @@
              Shell.NavBarIsVisible="False">
 
     <ScrollView x:Name="LoginScroll">
-        <Grid Padding="28,32"
+        <Grid Padding="28,24"
               MinimumHeightRequest="{Binding Height, Source={x:Reference LoginScroll}}">
-            <VerticalStackLayout Spacing="32"
+            <VerticalStackLayout Spacing="24"
                                  MaximumWidthRequest="420"
                                  HorizontalOptions="Fill"
                                  VerticalOptions="Center">
 
-                <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                <VerticalStackLayout Spacing="8" HorizontalOptions="Fill">
                     <Border WidthRequest="82" HeightRequest="82" BackgroundColor="{StaticResource PrimaryBlue}"
-                            Stroke="Transparent" StrokeShape="RoundRectangle 22">
+                            Stroke="Transparent" StrokeShape="RoundRectangle 22" HorizontalOptions="Center">
                         <Image Source="gira_logo.png" WidthRequest="64" HeightRequest="64"
                                HorizontalOptions="Center" VerticalOptions="Center" />
                     </Border>
@@ -27,17 +27,17 @@
                            TextColor="{StaticResource TextSecondary}" HorizontalTextAlignment="Center" />
                 </VerticalStackLayout>
 
-                <VerticalStackLayout Spacing="20">
-                    <VerticalStackLayout Spacing="6">
+                <VerticalStackLayout Spacing="16" HorizontalOptions="Fill">
+                    <VerticalStackLayout Spacing="6" HorizontalOptions="Fill">
                         <Label Text="Iniciar sesión" FontSize="26" FontAttributes="Bold"
-                               TextColor="{StaticResource TextPrimary}" SemanticProperties.HeadingLevel="Level2" />
+                               TextColor="{StaticResource TextPrimary}" HorizontalTextAlignment="Center" SemanticProperties.HeadingLevel="Level2" />
                         <Label Text="Ingresa tus credenciales para continuar." FontSize="15"
-                               TextColor="{StaticResource TextSecondary}" />
+                               TextColor="{StaticResource TextSecondary}" HorizontalTextAlignment="Center" />
                     </VerticalStackLayout>
 
                     <VerticalStackLayout Spacing="8">
-                        <Label Text="Usuario" Style="{StaticResource FieldLabel}" FontSize="15" />
-                        <Border Style="{StaticResource InputBorder}" Padding="14,3"
+                        <Label Text="Usuario" Style="{StaticResource FieldLabel}" FontSize="15" HorizontalTextAlignment="Start" />
+                        <Border Style="{StaticResource InputBorder}" Padding="14,3,3,3"
                                 MinimumHeightRequest="58" Stroke="#C9D4E2" StrokeShape="RoundRectangle 12">
                             <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
                                 <Image Source="gira_user.png" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" />
@@ -49,10 +49,10 @@
                     </VerticalStackLayout>
 
                     <VerticalStackLayout Spacing="8">
-                        <Label Text="Contraseña" Style="{StaticResource FieldLabel}" FontSize="15" />
+                        <Label Text="Contraseña" Style="{StaticResource FieldLabel}" FontSize="15" HorizontalTextAlignment="Start" />
                         <Border Style="{StaticResource InputBorder}" Padding="14,3,3,3"
                                 MinimumHeightRequest="58" Stroke="#C9D4E2" StrokeShape="RoundRectangle 12">
-                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
                                 <Image Source="gira_lock.png" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" />
                                 <Entry x:Name="ClaveEntry" Grid.Column="1" Style="{StaticResource LoginEntry}"
                                        Placeholder="Ingresa tu contraseña" IsPassword="True" ReturnType="Go"
@@ -65,9 +65,9 @@
                         </Border>
                     </VerticalStackLayout>
 
-                    <Label x:Name="ErrorLabel" IsVisible="False" TextColor="{StaticResource ColorDanger}" FontSize="14" />
+                    <Label x:Name="ErrorLabel" IsVisible="False" TextColor="{StaticResource ColorDanger}" FontSize="14" HorizontalTextAlignment="Center" />
                     <Button x:Name="LoginButton" Text="Ingresar" Style="{StaticResource PrimaryButton}"
-                            MinimumHeightRequest="56" Clicked="OnLoginClicked" />
+                            MinimumHeightRequest="56" HorizontalOptions="Fill" Clicked="OnLoginClicked" />
                     <ActivityIndicator x:Name="LoginActivity" IsVisible="False" IsRunning="False"
                                        HorizontalOptions="Center" Color="{StaticResource PrimaryBlue}" />
                 </VerticalStackLayout>
