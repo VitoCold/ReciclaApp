@@ -5,42 +5,42 @@
              Style="{StaticResource BasePage}"
              Shell.NavBarIsVisible="False">
     <Grid RowDefinitions="Auto,*">
-        <Grid Style="{StaticResource AppHeader}" ColumnDefinitions="Auto,*">
+        <Grid Style="{StaticResource AppHeader}" ColumnDefinitions="48,*,48">
             <Border  Style="{StaticResource HeaderAction}" SemanticProperties.Description="Volver">
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnBackTapped" />
                 </Border.GestureRecognizers>
                 <Image Source="gira_back.png" Aspect="AspectFit" />
             </Border>
-            <Label x:Name="HeaderLabel" Grid.Column="1" Text="Nuevo usuario" Style="{StaticResource HeaderTitle}" />
+            <Label x:Name="HeaderLabel" Grid.Column="1" Text="Nuevo usuario" Style="{StaticResource HeaderTitle}"  HorizontalTextAlignment="Center" />
         </Grid>
 
         <ScrollView Grid.Row="1">
             <VerticalStackLayout Padding="18,18,18,34" Spacing="14">
                 <Border x:Name="ErrorBorder" IsVisible="False" BackgroundColor="{StaticResource ColorDangerSoft}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="12,9">
-                    <Label x:Name="ErrorLabel" TextColor="{StaticResource ColorDanger}" FontSize="12" />
+                    <Label x:Name="ErrorLabel" TextColor="{StaticResource ColorDanger}" FontSize="14" />
                 </Border>
 
                 <ActivityIndicator x:Name="ActivityIndicator" IsVisible="False" IsRunning="False" HorizontalOptions="Center" />
 
                 <VerticalStackLayout x:Name="ContenidoLayout" Spacing="14">
-                    <Border Style="{StaticResource SoftCard}">
+                    <Border Style="{StaticResource FormCard}">
                         <VerticalStackLayout Spacing="10">
                             <Label Text="Datos de acceso" Style="{StaticResource SectionTitle}" />
-                            <Entry x:Name="UsuarioEntry" Placeholder="Usuario" />
-                            <Entry x:Name="NombresEntry" Placeholder="Nombres" />
-                            <Entry x:Name="ApellidosEntry" Placeholder="Apellidos" />
-                            <Entry x:Name="EmailEntry" Placeholder="Correo electrónico" Keyboard="Email" />
+                            <VerticalStackLayout Spacing="5"><Label Text="Usuario" Style="{StaticResource FieldLabel}" /><Border Style="{StaticResource FormInput}"><Entry x:Name="UsuarioEntry" Placeholder="Usuario" FontSize="15" MinimumHeightRequest="48" /></Border></VerticalStackLayout>
+                            <VerticalStackLayout Spacing="5"><Label Text="Nombres" Style="{StaticResource FieldLabel}" /><Border Style="{StaticResource FormInput}"><Entry x:Name="NombresEntry" Placeholder="Nombres" FontSize="15" MinimumHeightRequest="48" /></Border></VerticalStackLayout>
+                            <VerticalStackLayout Spacing="5"><Label Text="Apellidos" Style="{StaticResource FieldLabel}" /><Border Style="{StaticResource FormInput}"><Entry x:Name="ApellidosEntry" Placeholder="Apellidos" FontSize="15" MinimumHeightRequest="48" /></Border></VerticalStackLayout>
+                            <VerticalStackLayout Spacing="5"><Label Text="Correo electrónico" Style="{StaticResource FieldLabel}" /><Border Style="{StaticResource FormInput}"><Entry x:Name="EmailEntry" Placeholder="Correo electrónico" Keyboard="Email" FontSize="15" MinimumHeightRequest="48" /></Border></VerticalStackLayout>
 
                             <VerticalStackLayout x:Name="PasswordSection" Spacing="4">
                                 <Label Text="Contraseña temporal" Style="{StaticResource TinyMutedText}" />
-                                <Entry x:Name="PasswordEntry" Placeholder="Mínimo 8 caracteres" IsPassword="True" />
+                                <Entry x:Name="PasswordEntry" Placeholder="Mínimo 8 caracteres" IsPassword="True" FontSize="15" MinimumHeightRequest="48" />
                                 <Label Text="Se guardará como contraseña temporal para el acceso inicial." Style="{StaticResource TinyMutedText}" />
                             </VerticalStackLayout>
                         </VerticalStackLayout>
                     </Border>
 
-                    <Border Style="{StaticResource SoftCard}">
+                    <Border Style="{StaticResource FormCard}">
                         <VerticalStackLayout Spacing="9">
                             <Label Text="Roles" Style="{StaticResource SectionTitle}" />
                             <Label Text="Selecciona al menos un rol." Style="{StaticResource TinyMutedText}" />
@@ -64,7 +64,7 @@
 
                     <Button x:Name="RestablecerClaveButton"
                             Text="Restablecer contraseña"
-                            Style="{StaticResource SmallPrimaryButton}"
+                            Style="{StaticResource SecondaryActionButton}"
                             IsVisible="False"
                             Clicked="OnRestablecerClaveClicked" />
                 </VerticalStackLayout>

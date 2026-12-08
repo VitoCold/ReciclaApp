@@ -6,72 +6,72 @@
              Shell.NavBarIsVisible="False">
 
     <Grid RowDefinitions="Auto,*">
-        <Grid Style="{StaticResource AppHeader}" ColumnDefinitions="Auto,*">
+        <Grid Style="{StaticResource AppHeader}" ColumnDefinitions="48,*,48">
             <Border  Style="{StaticResource HeaderAction}" SemanticProperties.Description="Volver">
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnBackTapped" />
                 </Border.GestureRecognizers>
                 <Image Source="gira_back.png" Aspect="AspectFit" />
             </Border>
-            <Label Grid.Column="1" Text="Destino final" Style="{StaticResource HeaderTitle}" />
+            <Label Grid.Column="1" Text="Destino final" Style="{StaticResource HeaderTitle}"  HorizontalTextAlignment="Center" />
         </Grid>
 
         <ScrollView Grid.Row="1">
             <VerticalStackLayout Padding="18,18,18,34" Spacing="14">
                 <VerticalStackLayout Spacing="2">
-                    <Label Text="Documentar disposición / valorización" Style="{StaticResource PageTitle}" FontSize="21" />
+                    <Label Text="Documentar disposición / valorización" Style="{StaticResource PageTitle}" FontSize="21"  HorizontalTextAlignment="Center" />
                     <Label x:Name="RetiroLabel" Text="Retiro" Style="{StaticResource MutedText}" />
                 </VerticalStackLayout>
 
                 <Border x:Name="ErrorBorder" IsVisible="False" BackgroundColor="{StaticResource ColorDangerSoft}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="12,9">
-                    <Label x:Name="ErrorLabel" TextColor="{StaticResource ColorDanger}" FontSize="12" />
+                    <Label x:Name="ErrorLabel" TextColor="{StaticResource ColorDanger}" FontSize="14" />
                 </Border>
 
-                <Border Style="{StaticResource SoftCard}">
+                <Border Style="{StaticResource FormCard}">
                     <VerticalStackLayout Spacing="12">
                         <VerticalStackLayout Spacing="5">
                             <Label Text="Tipo de tratamiento" Style="{StaticResource FieldLabel}" />
-                            <Border Style="{StaticResource InputBorder}">
+                            <Border Style="{StaticResource FormInput}">
                                 <Picker x:Name="TratamientoPicker"
                                         Title="Selecciona el destino"
-                                        ItemDisplayBinding="{Binding Nombre}" />
+                                        ItemDisplayBinding="{Binding Nombre}" FontSize="15" MinimumHeightRequest="48" />
                             </Border>
                         </VerticalStackLayout>
 
                         <VerticalStackLayout Spacing="5">
                             <Label Text="EO-RS" Style="{StaticResource FieldLabel}" />
-                            <Border Style="{StaticResource InputBorder}">
+                            <Border Style="{StaticResource FormInput}">
                                 <Picker x:Name="GestorPicker"
                                         Title="Selecciona la empresa"
-                                        ItemDisplayBinding="{Binding Nombre}" />
+                                        ItemDisplayBinding="{Binding Nombre}" FontSize="15" MinimumHeightRequest="48" />
                             </Border>
                         </VerticalStackLayout>
 
                         <VerticalStackLayout Spacing="5">
                             <Label Text="Fecha de disposición / tratamiento" Style="{StaticResource FieldLabel}" />
-                            <Border Style="{StaticResource InputBorder}">
-                                <DatePicker x:Name="FechaPicker" Format="dd/MM/yyyy" />
+                            <Border Style="{StaticResource FormInput}">
+                                <DatePicker x:Name="FechaPicker" Format="dd/MM/yyyy" FontSize="15" MinimumHeightRequest="48" />
                             </Border>
                         </VerticalStackLayout>
 
                         <VerticalStackLayout Spacing="5">
                             <Label Text="Código o número de documento" Style="{StaticResource FieldLabel}" />
-                            <Border Style="{StaticResource InputBorder}">
-                                <Entry x:Name="DocumentoEntry" Placeholder="Certificado, constancia, manifiesto..." />
+                            <Border Style="{StaticResource FormInput}">
+                                <Entry x:Name="DocumentoEntry" Placeholder="Certificado, constancia, manifiesto..." FontSize="15" MinimumHeightRequest="48" />
                             </Border>
                         </VerticalStackLayout>
 
                         <VerticalStackLayout Spacing="5">
                             <Label Text="Observación" Style="{StaticResource FieldLabel}" />
-                            <Border Style="{StaticResource InputBorder}">
-                                <Editor x:Name="ObservacionEditor" Placeholder="Información adicional" AutoSize="TextChanges" MinimumHeightRequest="90" />
+                            <Border Style="{StaticResource FormInput}">
+                                <Editor x:Name="ObservacionEditor" Placeholder="Información adicional" AutoSize="TextChanges" MinimumHeightRequest="90" FontSize="15" />
                             </Border>
                         </VerticalStackLayout>
                     </VerticalStackLayout>
                 </Border>
 
                 <Border BackgroundColor="{StaticResource ColorBlueSoft}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="12,10">
-                    <Label Text="Después de guardar podrás adjuntar el certificado, manifiesto, constancia u otra evidencia desde el detalle del retiro." FontSize="11" TextColor="{StaticResource ColorPrimary}" />
+                    <Label Text="Después de guardar podrás adjuntar el certificado, manifiesto, constancia u otra evidencia desde el detalle del retiro." FontSize="13" TextColor="{StaticResource ColorPrimary}" />
                 </Border>
 
                 <Button x:Name="GuardarButton"

@@ -27,7 +27,7 @@
                     <Label x:Name="ErrorLabel" TextColor="{StaticResource ColorDanger}" FontSize="13" />
                 </Border>
 
-                <Border Style="{StaticResource SoftCard}" Padding="16">
+                <Border Style="{StaticResource FormCard}">
                     <VerticalStackLayout Spacing="14">
                         <Grid ColumnDefinitions="24,*" ColumnSpacing="8">
                             <Image Source="gira_building.png" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" />
@@ -35,42 +35,42 @@
                         </Grid>
                         <VerticalStackLayout Spacing="6">
                             <Label Text="Sede" Style="{StaticResource FieldLabel}" />
-                            <Border Style="{StaticResource InputBorder}" Padding="12,3">
-                                <Picker x:Name="SedePicker" MinimumHeightRequest="48" FontSize="15" Title="Selecciona una sede" ItemDisplayBinding="{Binding Nombre}" SelectedIndexChanged="OnSedeChanged" />
+                            <Border Style="{StaticResource FormInput}">
+                                <Picker x:Name="SedePicker" Title="Selecciona una sede" ItemDisplayBinding="{Binding Nombre}" SelectedIndexChanged="OnSedeChanged" FontSize="15" MinimumHeightRequest="48" />
                             </Border>
                         </VerticalStackLayout>
         
                         <VerticalStackLayout Spacing="6">
                             <Label Text="Empresa responsable" Style="{StaticResource FieldLabel}" />
-                            <Border Style="{StaticResource InputBorder}" Padding="12,3">
-                                <Picker x:Name="EmpresaPicker" MinimumHeightRequest="48" FontSize="15" Title="Selecciona una empresa" ItemDisplayBinding="{Binding RazonSocial}" />
+                            <Border Style="{StaticResource FormInput}">
+                                <Picker x:Name="EmpresaPicker" Title="Selecciona una empresa" ItemDisplayBinding="{Binding RazonSocial}" FontSize="15" MinimumHeightRequest="48" />
                             </Border>
                         </VerticalStackLayout>
         
                         <VerticalStackLayout Spacing="6">
                             <Label Text="Proyecto / área" Style="{StaticResource FieldLabel}" />
-                            <Border Style="{StaticResource InputBorder}" Padding="12,3">
-                                <Picker x:Name="ProyectoPicker" MinimumHeightRequest="48" FontSize="15" Title="Selecciona un proyecto" ItemDisplayBinding="{Binding Nombre}" SelectedIndexChanged="OnProyectoChanged" />
+                            <Border Style="{StaticResource FormInput}">
+                                <Picker x:Name="ProyectoPicker" Title="Selecciona un proyecto" ItemDisplayBinding="{Binding Nombre}" SelectedIndexChanged="OnProyectoChanged" FontSize="15" MinimumHeightRequest="48" />
                             </Border>
                         </VerticalStackLayout>
         
                         <VerticalStackLayout Spacing="6">
                             <Label Text="Actividad" Style="{StaticResource FieldLabel}" />
-                            <Border Style="{StaticResource InputBorder}" Padding="12,3">
-                                <Picker x:Name="ActividadPicker" MinimumHeightRequest="48" FontSize="15" Title="Selecciona una actividad" ItemDisplayBinding="{Binding Nombre}" />
+                            <Border Style="{StaticResource FormInput}">
+                                <Picker x:Name="ActividadPicker" Title="Selecciona una actividad" ItemDisplayBinding="{Binding Nombre}" FontSize="15" MinimumHeightRequest="48" />
                             </Border>
                         </VerticalStackLayout>
         
                         <VerticalStackLayout Spacing="6">
                             <Label Text="Punto de generación (opcional)" Style="{StaticResource FieldLabel}" />
-                            <Border Style="{StaticResource InputBorder}" Padding="12,3">
-                                <Picker x:Name="PuntoPicker" MinimumHeightRequest="48" FontSize="15" Title="Sin punto específico" ItemDisplayBinding="{Binding Nombre}" />
+                            <Border Style="{StaticResource FormInput}">
+                                <Picker x:Name="PuntoPicker" Title="Sin punto específico" ItemDisplayBinding="{Binding Nombre}" FontSize="15" MinimumHeightRequest="48" />
                             </Border>
                         </VerticalStackLayout>
                     </VerticalStackLayout>
                 </Border>
 
-                <Border Style="{StaticResource SoftCard}" Padding="16">
+                <Border Style="{StaticResource FormCard}">
                     <VerticalStackLayout Spacing="14">
                         <Grid ColumnDefinitions="24,*" ColumnSpacing="8">
                             <Image Source="gira_calendar.png" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" />
@@ -78,16 +78,16 @@
                         </Grid>
                         <VerticalStackLayout Spacing="6">
                             <Label Text="Actividad / trabajo" Style="{StaticResource FieldLabel}" />
-                            <Border Style="{StaticResource InputBorder}" Padding="12,3">
-                                <Entry x:Name="DescripcionTrabajoEntry" MinimumHeightRequest="48" FontSize="15" Placeholder="Ej. mantenimiento de válvula V-102" />
+                            <Border Style="{StaticResource FormInput}">
+                                <Entry x:Name="DescripcionTrabajoEntry" Placeholder="Ej. mantenimiento de válvula V-102" FontSize="15" MinimumHeightRequest="48" />
                             </Border>
                         </VerticalStackLayout>
         
                         <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
                             <VerticalStackLayout Spacing="6">
                                 <Label Text="Fecha de inicio" Style="{StaticResource FieldLabel}" />
-                                <Border Style="{StaticResource InputBorder}" Padding="12,3">
-                                    <DatePicker x:Name="FechaInicioPicker" MinimumHeightRequest="48" FontSize="15" />
+                                <Border Style="{StaticResource FormInput}">
+                                    <DatePicker x:Name="FechaInicioPicker" FontSize="15" MinimumHeightRequest="48" />
                                 </Border>
                             </VerticalStackLayout>
                             <VerticalStackLayout Grid.Column="1" Spacing="6">
@@ -95,16 +95,16 @@
                                     <Label Text="Fecha de fin" Style="{StaticResource FieldLabel}" VerticalOptions="Center" />
                                     <Switch x:Name="TieneFechaFinSwitch" Grid.Column="1" IsToggled="True" Toggled="OnFechaFinToggled" />
                                 </Grid>
-                                <Border Style="{StaticResource InputBorder}" Padding="12,3">
-                                    <DatePicker x:Name="FechaFinPicker" MinimumHeightRequest="48" FontSize="15" />
+                                <Border Style="{StaticResource FormInput}">
+                                    <DatePicker x:Name="FechaFinPicker" FontSize="15" MinimumHeightRequest="48" />
                                 </Border>
                             </VerticalStackLayout>
                         </Grid>
         
                         <VerticalStackLayout Spacing="6">
                             <Label Text="Observación" Style="{StaticResource FieldLabel}" />
-                            <Border Style="{StaticResource InputBorder}" Padding="12,3">
-                                <Editor x:Name="ObservacionEditor" AutoSize="TextChanges" Placeholder="Información adicional del control" MinimumHeightRequest="80" />
+                            <Border Style="{StaticResource FormInput}">
+                                <Editor x:Name="ObservacionEditor" AutoSize="TextChanges" Placeholder="Información adicional del control" MinimumHeightRequest="80" FontSize="15" />
                             </Border>
                         </VerticalStackLayout>
                     </VerticalStackLayout>

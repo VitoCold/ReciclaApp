@@ -2,185 +2,89 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ReciclaApp.Pages.RegistrarResiduoPage"
-             Style="{StaticResource BasePage}"
-             Shell.NavBarIsVisible="False">
-
+             Style="{StaticResource BasePage}" Shell.NavBarIsVisible="False">
     <Grid RowDefinitions="Auto,*">
-        <Grid Style="{StaticResource AppHeader}" ColumnDefinitions="Auto,*">
-            <Border  Style="{StaticResource HeaderAction}" SemanticProperties.Description="Volver">
-                <Border.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnVolverTapped" />
-                </Border.GestureRecognizers>
+        <Grid Style="{StaticResource AppHeader}" ColumnDefinitions="48,*,48">
+            <Border Style="{StaticResource HeaderAction}" SemanticProperties.Description="Volver">
+                <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnVolverTapped" /></Border.GestureRecognizers>
                 <Image Source="gira_back.png" Aspect="AspectFit" />
             </Border>
-            <Label x:Name="TituloPageLabel"
-                   Grid.Column="1"
-                   Text="Registrar residuo"
-                   Style="{StaticResource HeaderTitle}" />
+            <Label x:Name="TituloPageLabel" Grid.Column="1" Text="Registrar residuo" Style="{StaticResource HeaderTitle}" HorizontalTextAlignment="Center" />
         </Grid>
-
         <ScrollView Grid.Row="1">
-            <VerticalStackLayout Padding="18,28,18,24" Spacing="20">
-                <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
-                    <Border Style="{StaticResource IconCircle}"
-                            HorizontalOptions="Center"
-                            WidthRequest="64"
-                            HeightRequest="64">
-                        <Label Text="🗑"
-                               FontSize="32"
-                               HorizontalOptions="Center"
-                               VerticalOptions="Center" />
-                    </Border>
-                    <Label x:Name="TituloFormularioLabel"
-                           Text="Información del residuo"
-                           HorizontalTextAlignment="Center"
-                           TextColor="{StaticResource ColorText}"
-                           FontAttributes="Bold"
-                           FontSize="17" />
-                    <Label x:Name="SubtituloFormularioLabel"
-                           Text="Completa los datos y registra la evidencia en campo"
-                           HorizontalTextAlignment="Center"
-                           Style="{StaticResource MutedText}" />
+            <VerticalStackLayout Padding="18,18,18,24" Spacing="14">
+                <VerticalStackLayout Spacing="5">
+                    <Label x:Name="TituloFormularioLabel" Text="Información del residuo" Style="{StaticResource PageTitle}" HorizontalTextAlignment="Center" />
+                    <Label x:Name="SubtituloFormularioLabel" Text="Completa los datos y registra la evidencia en campo" Style="{StaticResource MutedText}" HorizontalTextAlignment="Center" />
                 </VerticalStackLayout>
-
-                <Border x:Name="ErrorBorder"
-                        IsVisible="False"
-                        BackgroundColor="{StaticResource ColorDangerSoft}"
-                        Stroke="Transparent"
-                        StrokeShape="RoundRectangle 12"
-                        Padding="12">
-                    <Label x:Name="ErrorLabel"
-                           Text="Completa los campos obligatorios."
-                           TextColor="{StaticResource ColorDanger}"
-                           FontSize="12" />
+                <Border x:Name="ErrorBorder" IsVisible="False" BackgroundColor="{StaticResource ColorDangerSoft}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="12">
+                    <Label x:Name="ErrorLabel" Text="Completa los campos obligatorios." TextColor="{StaticResource ColorDanger}" FontSize="14" />
                 </Border>
-
-                <VerticalStackLayout Spacing="12">
-                    <Border Style="{StaticResource InputBorder}">
-                        <VerticalStackLayout Spacing="0">
-                            <Label Text="Tipo de residuo"
-                                   FontSize="12"
-                                   FontAttributes="Bold"
-                                   TextColor="{StaticResource ColorText}" />
-                            <Picker x:Name="TipoResiduoPicker"
-                                    Title="Selecciona el tipo"
-                                    ItemDisplayBinding="{Binding Nombre}"
-                                    BackgroundColor="Transparent"
-                                    FontSize="13"
-                                    SelectedIndexChanged="OnTipoResiduoChanged" />
-                        </VerticalStackLayout>
-                    </Border>
-
-                    <Border Style="{StaticResource InputBorder}">
-                        <VerticalStackLayout Spacing="0">
-                            <Label Text="Residuo"
-                                   FontSize="12"
-                                   FontAttributes="Bold"
-                                   TextColor="{StaticResource ColorText}" />
-                            <Picker x:Name="ResiduoPicker"
-                                    Title="Selecciona el residuo"
-                                    ItemDisplayBinding="{Binding Nombre}"
-                                    BackgroundColor="Transparent"
-                                    FontSize="13"
-                                    SelectedIndexChanged="OnResiduoChanged" />
-                        </VerticalStackLayout>
-                    </Border>
-
-                    <Border Style="{StaticResource InputBorder}">
-                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
-                            <VerticalStackLayout Spacing="1">
-                                <Label Text="Cantidad"
-                                       FontSize="12"
-                                       FontAttributes="Bold"
-                                       TextColor="{StaticResource ColorText}" />
-                                <Entry x:Name="CantidadEntry"
-                                       Placeholder="Ingresa la cantidad"
-                                       Keyboard="Numeric"
-                                       BackgroundColor="Transparent"
-                                       FontSize="13"
-                                       HeightRequest="34" />
-                            </VerticalStackLayout>
-
-                            <Border Grid.Column="1"
-                                    Padding="12,8"
-                                    BackgroundColor="#F1F5F9"
-                                    Stroke="Transparent"
-                                    VerticalOptions="Center">
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="10" />
-                                </Border.StrokeShape>
-                                <Label x:Name="UnidadLabel"
-                                       Text="-"
-                                       FontAttributes="Bold"
-                                       TextColor="{StaticResource ColorText}" />
+                <Border Style="{StaticResource FormCard}">
+                    <VerticalStackLayout Spacing="12">
+                        <Grid ColumnDefinitions="24,*" ColumnSpacing="8">
+                            <Image Source="gira_trash.png" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="Datos del residuo" Style="{StaticResource SectionTitle}" />
+                        </Grid>
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Tipo de residuo *" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource FormInput}">
+                                <Picker x:Name="TipoResiduoPicker" Title="Selecciona el tipo" ItemDisplayBinding="{Binding Nombre}" BackgroundColor="Transparent" FontSize="15" MinimumHeightRequest="48" SelectedIndexChanged="OnTipoResiduoChanged" />
                             </Border>
-                        </Grid>
-                    </Border>
-
-                    <Border Style="{StaticResource InputBorder}">
-                        <VerticalStackLayout Spacing="2">
-                            <Label Text="Observación (opcional)"
-                                   FontSize="12"
-                                   FontAttributes="Bold"
-                                   TextColor="{StaticResource ColorText}" />
-                            <Editor x:Name="ObservacionEditor"
-                                    Placeholder="Detalle adicional del residuo"
-                                    AutoSize="TextChanges"
-                                    BackgroundColor="Transparent"
-                                    FontSize="13"
-                                    MaximumHeightRequest="100" />
                         </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Residuo *" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource FormInput}">
+                                <Picker x:Name="ResiduoPicker" Title="Selecciona el residuo" ItemDisplayBinding="{Binding Nombre}" BackgroundColor="Transparent" FontSize="15" MinimumHeightRequest="48" SelectedIndexChanged="OnResiduoChanged" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Cantidad *" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource FormInput}">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <Entry x:Name="CantidadEntry" Placeholder="0.00" Keyboard="Numeric" BackgroundColor="Transparent" FontSize="22" MinimumHeightRequest="48" />
+                                    <Border Grid.Column="1" Padding="12,8" BackgroundColor="{StaticResource ColorBlueSoft}" Stroke="Transparent" StrokeShape="RoundRectangle 9" VerticalOptions="Center">
+                                        <Label x:Name="UnidadLabel" Text="-" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource ColorPrimary}" />
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Observación (opcional)" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource FormInput}">
+                                <Editor x:Name="ObservacionEditor" Placeholder="Detalle adicional del residuo" AutoSize="TextChanges" BackgroundColor="Transparent" FontSize="15" MinimumHeightRequest="76" MaximumHeightRequest="140" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <Label Text="Evidencias obligatorias" Style="{StaticResource SectionTitle}" VerticalOptions="Center" />
+                    <Border Style="{StaticResource Chip}" BackgroundColor="{StaticResource ColorBlueSoft}" VerticalOptions="Center">
+                        <Label x:Name="EvidenciaResumenLabel" Text="0 de 2" TextColor="{StaticResource ColorPrimary}" FontSize="13" FontAttributes="Bold" />
                     </Border>
-                </VerticalStackLayout>
-
-                <Border Style="{StaticResource SoftCard}" BackgroundColor="{StaticResource ColorBlueSoft}">
-                    <VerticalStackLayout Spacing="5">
-                        <Label Text="Evidencia obligatoria" Style="{StaticResource SectionTitle}" />
-                        <Label Text="Cada residuo debe guardar su ubicación GPS y al menos una fotografía antes de que el registro pueda finalizarse."
-                               Style="{StaticResource MutedText}" />
-                    </VerticalStackLayout>
+                </Grid>
+                <Label Text="Ubicación GPS y al menos una fotografía por residuo." Style="{StaticResource MutedText}" />
+                <Border Style="{StaticResource FormCard}">
+                    <Grid ColumnDefinitions="24,*" ColumnSpacing="10" RowDefinitions="Auto,Auto">
+                        <Image Source="gira_pin.png" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="Ubicación GPS" Style="{StaticResource SectionTitle}" />
+                        <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="5">
+                            <Label x:Name="GpsResumenLabel" Text="Pendiente · captura automática" TextColor="{StaticResource ColorWarning}" FontSize="14" FontAttributes="Bold" />
+                            <Label x:Name="UbicacionEstadoLabel" Text="Obteniendo ubicación automáticamente..." Style="{StaticResource MutedText}" LineBreakMode="WordWrap" />
+                        </VerticalStackLayout>
+                    </Grid>
                 </Border>
-
-                <Border Style="{StaticResource SoftCard}">
-                    <VerticalStackLayout Spacing="6">
-                        <Grid ColumnDefinitions="*,Auto">
-                            <VerticalStackLayout Spacing="2">
-                                <Label Text="📍 Ubicación GPS" Style="{StaticResource SectionTitle}" />
-                                <Label x:Name="UbicacionEstadoLabel"
-                                       Text="Obteniendo ubicación automáticamente..."
-                                       Style="{StaticResource MutedText}" />
-                            </VerticalStackLayout>
-                            <Label Grid.Column="1"
-                                   Text="Automático"
-                                   FontSize="10"
-                                   FontAttributes="Bold"
-                                   TextColor="{StaticResource ColorPrimary}"
-                                   VerticalOptions="Center" />
-                        </Grid>
-                    </VerticalStackLayout>
-                </Border>
-
-                <Border Style="{StaticResource SoftCard}">
+                <Border Style="{StaticResource FormCard}">
                     <VerticalStackLayout Spacing="10">
-                        <Grid ColumnDefinitions="*,Auto">
-                            <VerticalStackLayout Spacing="2">
-                                <Label Text="📷 Fotografías" Style="{StaticResource SectionTitle}" />
-                                <Label x:Name="FotosEstadoLabel"
-                                       Text="Ninguna foto registrada"
-                                       Style="{StaticResource MutedText}" />
-                                <Label x:Name="FotosDetalleLabel"
-                                       Text=""
-                                       Style="{StaticResource TinyMutedText}"
-                                       IsVisible="False" />
+                        <Grid ColumnDefinitions="24,*" ColumnSpacing="10">
+                            <Image Source="gira_camera.png" WidthRequest="22" HeightRequest="22" VerticalOptions="Start" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                <Label Text="Fotografías" Style="{StaticResource SectionTitle}" />
+                                <Label x:Name="FotoResumenLabel" Text="Pendiente · mínimo 1" TextColor="{StaticResource ColorWarning}" FontSize="14" FontAttributes="Bold" />
+                                <Label x:Name="FotosEstadoLabel" Text="Ninguna foto registrada" Style="{StaticResource MutedText}" />
+                                <Label x:Name="FotosDetalleLabel" Text="" Style="{StaticResource MutedText}" IsVisible="False" />
                             </VerticalStackLayout>
-                            <Label Grid.Column="1"
-                                   Text="Mín. 1"
-                                   FontSize="10"
-                                   FontAttributes="Bold"
-                                   TextColor="{StaticResource ColorDanger}"
-                                   VerticalOptions="Center" />
                         </Grid>
-
                         <ScrollView x:Name="FotosPreviewScroll"
                                     Orientation="Horizontal"
                                     HorizontalScrollBarVisibility="Never"
@@ -207,7 +111,7 @@
                                                 </Border>
 
                                                 <Label Text="{Binding EstadoTexto}"
-                                                       FontSize="10"
+                                                       FontSize="12"
                                                        FontAttributes="Bold"
                                                        TextColor="{StaticResource ColorMuted}"
                                                        LineBreakMode="TailTruncation" />
@@ -216,10 +120,10 @@
                                                         IsVisible="{Binding PuedeEliminar}"
                                                         BackgroundColor="Transparent"
                                                         TextColor="{StaticResource ColorDanger}"
-                                                        FontSize="11"
+                                                        FontSize="13"
                                                         FontAttributes="Bold"
                                                         Padding="0"
-                                                        HeightRequest="28"
+                                                        MinimumHeightRequest="48"
                                                         HorizontalOptions="Start"
                                                         CommandParameter="{Binding .}"
                                                         Clicked="OnEliminarFotoPendienteClicked" />
@@ -230,23 +134,12 @@
                             </HorizontalStackLayout>
                         </ScrollView>
 
-                        <Button x:Name="TomarFotoButton"
-                                Text="Tomar foto"
-                                Style="{StaticResource SmallPrimaryButton}"
-                                HorizontalOptions="Start"
-                                Clicked="OnTomarFotoClicked" />
+
+                        <Button x:Name="TomarFotoButton" Text="Tomar foto" ImageSource="gira_camera.png" Style="{StaticResource SecondaryActionButton}" HorizontalOptions="Fill" Clicked="OnTomarFotoClicked" />
                     </VerticalStackLayout>
                 </Border>
-
-                <Button x:Name="RegistrarButton"
-                        Text="Guardar residuo  →"
-                        Style="{StaticResource PrimaryButton}"
-                        Clicked="OnRegistrarClicked" />
-
-                <ActivityIndicator x:Name="ResiduoActivityIndicator"
-                                   IsVisible="False"
-                                   IsRunning="False"
-                                   HorizontalOptions="Center" />
+                <Button x:Name="RegistrarButton" Text="Guardar residuo" Style="{StaticResource PrimaryButton}" Clicked="OnRegistrarClicked" />
+                <ActivityIndicator x:Name="ResiduoActivityIndicator" IsVisible="False" IsRunning="False" HorizontalOptions="Center" />
             </VerticalStackLayout>
         </ScrollView>
     </Grid>

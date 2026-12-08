@@ -311,4 +311,15 @@
         <Setter Property="FontAttributes" Value="Bold" />
         <Setter Property="MinimumHeightRequest" Value="48" />
     </Style>
+    <!-- Formularios de campo: superficies y campos consistentes. -->
+    <Style x:Key="FormCard" TargetType="Border" BasedOn="{StaticResource SoftCard}">
+        <Setter Property="Padding" Value="14" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+    </Style>
+    <Style x:Key="FormInput" TargetType="Border" BasedOn="{StaticResource InputBorder}">
+        <Setter Property="Padding" Value="12,2" />
+        <Setter Property="Stroke" Value="#C9D4E2" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+        <Setter Property="MinimumHeightRequest" Value="54" />
+    </Style>
 </ResourceDictionary>

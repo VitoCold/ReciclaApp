@@ -5,44 +5,44 @@
              Style="{StaticResource BasePage}"
              Shell.NavBarIsVisible="False">
     <Grid RowDefinitions="Auto,*">
-        <Grid Style="{StaticResource AppHeader}" ColumnDefinitions="Auto,*">
+        <Grid Style="{StaticResource AppHeader}" ColumnDefinitions="48,*,48">
             <Border  Style="{StaticResource HeaderAction}" SemanticProperties.Description="Volver">
                 <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnBackTapped" /></Border.GestureRecognizers>
                 <Image Source="gira_back.png" Aspect="AspectFit" />
             </Border>
-            <Label x:Name="HeaderLabel" Grid.Column="1" Text="Nuevo residuo" Style="{StaticResource HeaderTitle}" />
+            <Label x:Name="HeaderLabel" Grid.Column="1" Text="Nuevo residuo" Style="{StaticResource HeaderTitle}"  HorizontalTextAlignment="Center" />
         </Grid>
 
         <ScrollView Grid.Row="1">
             <VerticalStackLayout Padding="18,18,18,34" Spacing="14">
                 <Border x:Name="ErrorBorder" IsVisible="False" BackgroundColor="{StaticResource ColorDangerSoft}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="12,9">
-                    <Label x:Name="ErrorLabel" TextColor="{StaticResource ColorDanger}" FontSize="12" />
+                    <Label x:Name="ErrorLabel" TextColor="{StaticResource ColorDanger}" FontSize="14" />
                 </Border>
 
-                <Border Style="{StaticResource SoftCard}">
+                <Border Style="{StaticResource FormCard}">
                     <VerticalStackLayout Spacing="10">
                         <Label Text="Clasificación" Style="{StaticResource SectionTitle}" />
                         <Label Text="Tipo de residuo" Style="{StaticResource TinyMutedText}" />
-                        <Picker x:Name="TipoPicker" ItemDisplayBinding="{Binding Nombre}" Title="Selecciona un tipo" />
+                        <Picker x:Name="TipoPicker" ItemDisplayBinding="{Binding Nombre}" Title="Selecciona un tipo" FontSize="15" MinimumHeightRequest="48" />
                         <Label Text="Clasificación" Style="{StaticResource TinyMutedText}" />
-                        <Picker x:Name="ClasificacionPicker" ItemDisplayBinding="{Binding Nombre}" Title="Selecciona una clasificación" />
+                        <Picker x:Name="ClasificacionPicker" ItemDisplayBinding="{Binding Nombre}" Title="Selecciona una clasificación" FontSize="15" MinimumHeightRequest="48" />
                         <Label x:Name="BloqueoLabel" Text="Tipo y clasificación están bloqueados porque este residuo ya tiene historial operativo." FontSize="11" TextColor="{StaticResource ColorPrimary}" IsVisible="False" />
                     </VerticalStackLayout>
                 </Border>
 
-                <Border Style="{StaticResource SoftCard}">
+                <Border Style="{StaticResource FormCard}">
                     <VerticalStackLayout Spacing="10">
                         <Label Text="Identificación" Style="{StaticResource SectionTitle}" />
-                        <Entry x:Name="CodigoEntry" Placeholder="Código" MaxLength="40" />
-                        <Entry x:Name="NombreEntry" Placeholder="Nombre del residuo" MaxLength="160" />
-                        <Editor x:Name="DescripcionEditor" Placeholder="Descripción opcional" MaxLength="250" AutoSize="TextChanges" />
+                        <Entry x:Name="CodigoEntry" Placeholder="Código" MaxLength="40" FontSize="15" MinimumHeightRequest="48" />
+                        <Entry x:Name="NombreEntry" Placeholder="Nombre del residuo" MaxLength="160" FontSize="15" MinimumHeightRequest="48" />
+                        <Editor x:Name="DescripcionEditor" Placeholder="Descripción opcional" MaxLength="250" AutoSize="TextChanges" FontSize="15" />
                     </VerticalStackLayout>
                 </Border>
 
-                <Border Style="{StaticResource SoftCard}">
+                <Border Style="{StaticResource FormCard}">
                     <VerticalStackLayout Spacing="10">
                         <Label Text="Unidad predeterminada" Style="{StaticResource SectionTitle}" />
-                        <Picker x:Name="UnidadPicker" ItemDisplayBinding="{Binding Nombre}" Title="Selecciona una unidad" />
+                        <Picker x:Name="UnidadPicker" ItemDisplayBinding="{Binding Nombre}" Title="Selecciona una unidad" FontSize="15" MinimumHeightRequest="48" />
                         <Label Text="La unidad predeterminada puede cambiarse sin alterar los registros históricos." Style="{StaticResource TinyMutedText}" />
                     </VerticalStackLayout>
                 </Border>

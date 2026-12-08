@@ -6,50 +6,50 @@
              Shell.NavBarIsVisible="False">
 
     <Grid RowDefinitions="Auto,*">
-        <Grid Style="{StaticResource AppHeader}" ColumnDefinitions="Auto,*">
+        <Grid Style="{StaticResource AppHeader}" ColumnDefinitions="48,*,48">
             <Border  Style="{StaticResource HeaderAction}" SemanticProperties.Description="Volver">
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnBackTapped" />
                 </Border.GestureRecognizers>
                 <Image Source="gira_back.png" Aspect="AspectFit" />
             </Border>
-            <Label Grid.Column="1" Text="Registrar retiro" Style="{StaticResource HeaderTitle}" />
+            <Label Grid.Column="1" Text="Registrar retiro" Style="{StaticResource HeaderTitle}"  HorizontalTextAlignment="Center" />
         </Grid>
 
         <ScrollView Grid.Row="1">
             <VerticalStackLayout Padding="18,18,18,34" Spacing="14">
                 <VerticalStackLayout Spacing="2">
-                    <Label Text="Retiro realizado" Style="{StaticResource PageTitle}" FontSize="22" />
+                    <Label Text="Retiro realizado" Style="{StaticResource PageTitle}" FontSize="22"  HorizontalTextAlignment="Center" />
                     <Label Text="Registra la salida efectiva de residuos desde el almacén temporal hacia la EO-RS." Style="{StaticResource MutedText}" />
                 </VerticalStackLayout>
 
                 <Border x:Name="ErrorBorder" IsVisible="False" BackgroundColor="{StaticResource ColorDangerSoft}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="12,9">
-                    <Label x:Name="ErrorLabel" TextColor="{StaticResource ColorDanger}" FontSize="12" />
+                    <Label x:Name="ErrorLabel" TextColor="{StaticResource ColorDanger}" FontSize="14" />
                 </Border>
 
                 <ActivityIndicator x:Name="ActivityIndicator" IsVisible="False" IsRunning="False" HorizontalOptions="Center" />
 
-                <Border Style="{StaticResource SoftCard}">
+                <Border Style="{StaticResource FormCard}">
                     <VerticalStackLayout Spacing="10">
                         <Label Text="Origen del retiro" Style="{StaticResource SectionTitle}" />
                         <Label Text="Sede" Style="{StaticResource TinyMutedText}" />
-                        <Picker x:Name="SedePicker"
+                        <Border Style="{StaticResource FormInput}"><Picker x:Name="SedePicker"
                                 Title="Selecciona una sede"
                                 ItemDisplayBinding="{Binding Nombre}"
-                                SelectedIndexChanged="OnSedeChanged" />
+                                SelectedIndexChanged="OnSedeChanged" FontSize="15" MinimumHeightRequest="48" /></Border>
                         <Label Text="Punto de almacenamiento" Style="{StaticResource TinyMutedText}" />
-                        <Picker x:Name="PuntoPicker"
+                        <Border Style="{StaticResource FormInput}"><Picker x:Name="PuntoPicker"
                                 Title="Selecciona un almacén"
                                 ItemDisplayBinding="{Binding Nombre}"
-                                SelectedIndexChanged="OnPuntoChanged" />
+                                SelectedIndexChanged="OnPuntoChanged" FontSize="15" MinimumHeightRequest="48" /></Border>
                         <Label Text="EO-RS" Style="{StaticResource TinyMutedText}" />
-                        <Picker x:Name="GestorPicker"
+                        <Border Style="{StaticResource FormInput}"><Picker x:Name="GestorPicker"
                                 Title="Selecciona la EO-RS"
-                                ItemDisplayBinding="{Binding Nombre}" />
+                                ItemDisplayBinding="{Binding Nombre}" FontSize="15" MinimumHeightRequest="48" /></Border>
                     </VerticalStackLayout>
                 </Border>
 
-                <Border Style="{StaticResource SoftCard}">
+                <Border Style="{StaticResource FormCard}">
                     <VerticalStackLayout Spacing="10">
                         <Grid ColumnDefinitions="*,Auto">
                             <Label Text="Residuos almacenados" Style="{StaticResource SectionTitle}" />
@@ -80,14 +80,14 @@
                                                 <VerticalStackLayout Spacing="2">
                                                     <Label Text="Tipo de retiro" Style="{StaticResource TinyMutedText}" />
                                                     <Picker ItemsSource="{Binding TiposRetiro}"
-                                                            SelectedItem="{Binding TipoRetiro, Mode=TwoWay}" />
+                                                            SelectedItem="{Binding TipoRetiro, Mode=TwoWay}" FontSize="15" MinimumHeightRequest="48" />
                                                 </VerticalStackLayout>
                                                 <VerticalStackLayout Grid.Column="1" Spacing="2">
                                                     <Label Text="Peso EO-RS" Style="{StaticResource TinyMutedText}" />
                                                     <Entry Text="{Binding PesoEorsTexto, Mode=TwoWay}"
                                                            Keyboard="Numeric"
                                                            HorizontalTextAlignment="End"
-                                                           Placeholder="Peso balanza" />
+                                                           Placeholder="Peso balanza" FontSize="15" MinimumHeightRequest="48" />
                                                 </VerticalStackLayout>
                                             </Grid>
                                         </Grid>
@@ -98,24 +98,24 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <Border Style="{StaticResource SoftCard}">
+                <Border Style="{StaticResource FormCard}">
                     <VerticalStackLayout Spacing="10">
                         <Label Text="Datos del transporte" Style="{StaticResource SectionTitle}" />
                         <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
                             <VerticalStackLayout>
                                 <Label Text="Fecha" Style="{StaticResource TinyMutedText}" />
-                                <DatePicker x:Name="FechaPicker" />
+                                <DatePicker x:Name="FechaPicker" FontSize="15" MinimumHeightRequest="48" />
                             </VerticalStackLayout>
                             <VerticalStackLayout Grid.Column="1">
                                 <Label Text="Hora" Style="{StaticResource TinyMutedText}" />
-                                <TimePicker x:Name="HoraPicker" />
+                                <TimePicker x:Name="HoraPicker" FontSize="15" MinimumHeightRequest="48" />
                             </VerticalStackLayout>
                         </Grid>
-                        <Entry x:Name="DocumentoEntry" Placeholder="Documento / guía de transporte (opcional)" />
-                        <Entry x:Name="VehiculoEntry" Placeholder="Vehículo (opcional)" />
-                        <Entry x:Name="PlacaEntry" Placeholder="Placa (opcional)" />
-                        <Entry x:Name="ConductorEntry" Placeholder="Conductor (opcional)" />
-                        <Editor x:Name="ObservacionEditor" Placeholder="Observación (opcional)" AutoSize="TextChanges" MinimumHeightRequest="80" />
+                        <VerticalStackLayout Spacing="5"><Label Text="Documento / guía (opcional)" Style="{StaticResource FieldLabel}" /><Border Style="{StaticResource FormInput}"><Entry x:Name="DocumentoEntry" Placeholder="Documento / guía de transporte (opcional)" FontSize="15" MinimumHeightRequest="48" /></Border></VerticalStackLayout>
+                        <VerticalStackLayout Spacing="5"><Label Text="Vehículo (opcional)" Style="{StaticResource FieldLabel}" /><Border Style="{StaticResource FormInput}"><Entry x:Name="VehiculoEntry" Placeholder="Vehículo (opcional)" FontSize="15" MinimumHeightRequest="48" /></Border></VerticalStackLayout>
+                        <VerticalStackLayout Spacing="5"><Label Text="Placa (opcional)" Style="{StaticResource FieldLabel}" /><Border Style="{StaticResource FormInput}"><Entry x:Name="PlacaEntry" Placeholder="Placa (opcional)" FontSize="15" MinimumHeightRequest="48" /></Border></VerticalStackLayout>
+                        <VerticalStackLayout Spacing="5"><Label Text="Conductor (opcional)" Style="{StaticResource FieldLabel}" /><Border Style="{StaticResource FormInput}"><Entry x:Name="ConductorEntry" Placeholder="Conductor (opcional)" FontSize="15" MinimumHeightRequest="48" /></Border></VerticalStackLayout>
+                        <VerticalStackLayout Spacing="5"><Label Text="Observación (opcional)" Style="{StaticResource FieldLabel}" /><Border Style="{StaticResource FormInput}"><Editor x:Name="ObservacionEditor" Placeholder="Observación (opcional)" AutoSize="TextChanges" MinimumHeightRequest="80" FontSize="15" /></Border></VerticalStackLayout>
                     </VerticalStackLayout>
                 </Border>
 

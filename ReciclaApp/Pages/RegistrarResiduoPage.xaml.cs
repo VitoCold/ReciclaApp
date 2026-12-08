@@ -573,6 +573,12 @@ public partial class RegistrarResiduoPage : ContentPage
 
     private void ActualizarEstadoEvidencia()
     {
+        // Indicadores de presentación: no modifican los requisitos de guardado.
+        EvidenciaResumenLabel.Text = $"{(TieneUbicacion ? 1 : 0) + (TieneFoto ? 1 : 0)} de 2";
+        GpsResumenLabel.Text = TieneUbicacion ? "Ubicación capturada" : "Pendiente · captura automática";
+        GpsResumenLabel.TextColor = Color.FromArgb(TieneUbicacion ? "#087A40" : "#926000");
+        FotoResumenLabel.Text = TieneFoto ? "Fotografía disponible" : "Pendiente · mínimo 1";
+        FotoResumenLabel.TextColor = Color.FromArgb(TieneFoto ? "#087A40" : "#926000");
         if (TieneUbicacion)
         {
             var precision = _precisionMetros.HasValue

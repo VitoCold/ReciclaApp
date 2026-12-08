@@ -5,23 +5,23 @@
              Style="{StaticResource BasePage}"
              Shell.NavBarIsVisible="False">
     <Grid RowDefinitions="Auto,*">
-        <Grid Style="{StaticResource AppHeader}" ColumnDefinitions="Auto,*">
+        <Grid Style="{StaticResource AppHeader}" ColumnDefinitions="48,*,48">
             <Border  Style="{StaticResource HeaderAction}" SemanticProperties.Description="Volver">
                 <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnBackTapped" /></Border.GestureRecognizers>
                 <Image Source="gira_back.png" Aspect="AspectFit" />
             </Border>
-            <Label x:Name="HeaderLabel" Grid.Column="1" Text="Nuevo tipo" Style="{StaticResource HeaderTitle}" />
+            <Label x:Name="HeaderLabel" Grid.Column="1" Text="Nuevo tipo" Style="{StaticResource HeaderTitle}"  HorizontalTextAlignment="Center" />
         </Grid>
         <ScrollView Grid.Row="1">
             <VerticalStackLayout Padding="18,18,18,34" Spacing="14">
                 <Border x:Name="ErrorBorder" IsVisible="False" BackgroundColor="{StaticResource ColorDangerSoft}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="12,9">
-                    <Label x:Name="ErrorLabel" TextColor="{StaticResource ColorDanger}" FontSize="12" />
+                    <Label x:Name="ErrorLabel" TextColor="{StaticResource ColorDanger}" FontSize="14" />
                 </Border>
-                <Border Style="{StaticResource SoftCard}">
+                <Border Style="{StaticResource FormCard}">
                     <VerticalStackLayout Spacing="10">
                         <Label Text="Datos del tipo" Style="{StaticResource SectionTitle}" />
-                        <Entry x:Name="CodigoEntry" Placeholder="Código" MaxLength="40" />
-                        <Entry x:Name="NombreEntry" Placeholder="Nombre" MaxLength="120" />
+                        <Entry x:Name="CodigoEntry" Placeholder="Código" MaxLength="40" FontSize="15" MinimumHeightRequest="48" />
+                        <Entry x:Name="NombreEntry" Placeholder="Nombre" MaxLength="120" FontSize="15" MinimumHeightRequest="48" />
                     </VerticalStackLayout>
                 </Border>
                 <Label x:Name="UsoLabel" IsVisible="False" Style="{StaticResource TinyMutedText}" />

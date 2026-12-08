@@ -5,12 +5,12 @@
              Style="{StaticResource BasePage}"
              Shell.NavBarIsVisible="False">
     <Grid RowDefinitions="Auto,*">
-        <Grid Style="{StaticResource AppHeader}" ColumnDefinitions="Auto,*">
+        <Grid Style="{StaticResource AppHeader}" ColumnDefinitions="48,*,48">
             <Border  Style="{StaticResource HeaderAction}" SemanticProperties.Description="Volver">
                 <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnBackTapped" /></Border.GestureRecognizers>
                 <Image Source="gira_back.png" Aspect="AspectFit" />
             </Border>
-            <Label x:Name="HeaderLabel" Grid.Column="1" Text="Nueva empresa" Style="{StaticResource HeaderTitle}" />
+            <Label x:Name="HeaderLabel" Grid.Column="1" Text="Nueva empresa" Style="{StaticResource HeaderTitle}"  HorizontalTextAlignment="Center" />
         </Grid>
 
         <ScrollView Grid.Row="1">
@@ -18,10 +18,10 @@
                 <Border x:Name="ErrorBorder" IsVisible="False"
                         BackgroundColor="{StaticResource ColorDangerSoft}"
                         Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="12,9">
-                    <Label x:Name="ErrorLabel" TextColor="{StaticResource ColorDanger}" FontSize="12" />
+                    <Label x:Name="ErrorLabel" TextColor="{StaticResource ColorDanger}" FontSize="14" />
                 </Border>
 
-                <Border Style="{StaticResource SoftCard}">
+                <Border Style="{StaticResource FormCard}">
                     <VerticalStackLayout Spacing="10">
                         <Label Text="Tipo de empresa" Style="{StaticResource SectionTitle}" />
                         <Grid ColumnDefinitions="*,Auto">
@@ -39,13 +39,13 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <Border Style="{StaticResource SoftCard}">
+                <Border Style="{StaticResource FormCard}">
                     <VerticalStackLayout Spacing="10">
                         <Label Text="Identificación" Style="{StaticResource SectionTitle}" />
-                        <Entry x:Name="CodigoEntry" Placeholder="Código" MaxLength="40" />
-                        <Entry x:Name="RucEntry" Placeholder="RUC (opcional)" MaxLength="20" Keyboard="Numeric" />
-                        <Entry x:Name="RazonSocialEntry" Placeholder="Razón social" MaxLength="180" />
-                        <Entry x:Name="NombreComercialEntry" Placeholder="Nombre comercial (opcional)" MaxLength="180" />
+                        <Entry x:Name="CodigoEntry" Placeholder="Código" MaxLength="40" FontSize="15" MinimumHeightRequest="48" />
+                        <Entry x:Name="RucEntry" Placeholder="RUC (opcional)" MaxLength="20" Keyboard="Numeric" FontSize="15" MinimumHeightRequest="48" />
+                        <Entry x:Name="RazonSocialEntry" Placeholder="Razón social" MaxLength="180" FontSize="15" MinimumHeightRequest="48" />
+                        <Entry x:Name="NombreComercialEntry" Placeholder="Nombre comercial (opcional)" MaxLength="180" FontSize="15" MinimumHeightRequest="48" />
                     </VerticalStackLayout>
                 </Border>
 
@@ -54,17 +54,17 @@
                         <Label Text="Datos EO-RS" Style="{StaticResource SectionTitle}" />
                         <Entry x:Name="AutorizacionEntry"
                                Placeholder="Número de autorización / registro"
-                               MaxLength="120" />
+                               MaxLength="120" FontSize="15" MinimumHeightRequest="48" />
                         <Label Text="Se conserva como dato documental de la EO-RS. En este MVP no se valida contra registros externos." Style="{StaticResource TinyMutedText}" />
                     </VerticalStackLayout>
                 </Border>
 
-                <Border Style="{StaticResource SoftCard}">
+                <Border Style="{StaticResource FormCard}">
                     <VerticalStackLayout Spacing="10">
                         <Label Text="Contacto" Style="{StaticResource SectionTitle}" />
-                        <Editor x:Name="DireccionEditor" Placeholder="Dirección (opcional)" MaxLength="250" AutoSize="TextChanges" />
-                        <Entry x:Name="TelefonoEntry" Placeholder="Teléfono (opcional)" MaxLength="50" Keyboard="Telephone" />
-                        <Entry x:Name="EmailEntry" Placeholder="Correo (opcional)" MaxLength="160" Keyboard="Email" />
+                        <Editor x:Name="DireccionEditor" Placeholder="Dirección (opcional)" MaxLength="250" AutoSize="TextChanges" FontSize="15" />
+                        <Entry x:Name="TelefonoEntry" Placeholder="Teléfono (opcional)" MaxLength="50" Keyboard="Telephone" FontSize="15" MinimumHeightRequest="48" />
+                        <Entry x:Name="EmailEntry" Placeholder="Correo (opcional)" MaxLength="160" Keyboard="Email" FontSize="15" MinimumHeightRequest="48" />
                     </VerticalStackLayout>
                 </Border>
 

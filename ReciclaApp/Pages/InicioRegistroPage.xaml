@@ -6,7 +6,7 @@
              Shell.NavBarIsVisible="False">
 
     <Grid RowDefinitions="Auto,*">
-        <Grid Style="{StaticResource AppHeader}" ColumnDefinitions="Auto,*">
+        <Grid Style="{StaticResource AppHeader}" ColumnDefinitions="48,*,48">
             <Border  Style="{StaticResource HeaderAction}" SemanticProperties.Description="Volver">
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnVolverTapped" />
@@ -15,26 +15,18 @@
             </Border>
             <Label Grid.Column="1"
                    Text="Inicio de registro"
-                   Style="{StaticResource HeaderTitle}" />
+                   Style="{StaticResource HeaderTitle}"  HorizontalTextAlignment="Center" />
         </Grid>
 
         <ScrollView Grid.Row="1">
-            <VerticalStackLayout Padding="18,30,18,24" Spacing="20">
+            <VerticalStackLayout Padding="18,18,18,24" Spacing="14">
                 <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
-                    <Border Style="{StaticResource IconCircle}"
-                            HorizontalOptions="Center"
-                            WidthRequest="64"
-                            HeightRequest="64">
-                        <Label Text="📋"
-                               FontSize="32"
-                               HorizontalOptions="Center"
-                               VerticalOptions="Center" />
-                    </Border>
-                    <Label Text="Completa la información&#10;para iniciar el registro"
+                    <Image Source="gira_clipboard.png" WidthRequest="36" HeightRequest="36" HorizontalOptions="Center" />
+                    <Label Text="Completa la información para iniciar el registro"
                            HorizontalTextAlignment="Center"
                            TextColor="{StaticResource ColorText}"
                            FontAttributes="Bold"
-                           FontSize="15" />
+                           FontSize="20" />
                 </VerticalStackLayout>
 
                 <Border x:Name="ErrorBorder"
@@ -46,13 +38,13 @@
                     <Label x:Name="ErrorLabel"
                            Text="Completa los campos obligatorios."
                            TextColor="{StaticResource ColorDanger}"
-                           FontSize="12" />
+                           FontSize="14" />
                 </Border>
 
                 <VerticalStackLayout Spacing="12">
-                    <Border Style="{StaticResource InputBorder}">
+                    <Border Style="{StaticResource FormInput}">
                         <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
-                            <Label Text="📁" FontSize="18" VerticalOptions="Center" />
+                            <Image Source="gira_folder.png" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" />
                             <VerticalStackLayout Grid.Column="1" Spacing="0">
                                 <Label Text="Proyecto"
                                        FontSize="12"
@@ -62,15 +54,15 @@
                                         Title="Selecciona un proyecto"
                                         ItemDisplayBinding="{Binding Nombre}"
                                         BackgroundColor="Transparent"
-                                        FontSize="13"
-                                        SelectedIndexChanged="OnProyectoChanged" />
+                                       
+                                        SelectedIndexChanged="OnProyectoChanged" FontSize="15" MinimumHeightRequest="48" />
                             </VerticalStackLayout>
                         </Grid>
                     </Border>
 
-                    <Border Style="{StaticResource InputBorder}">
+                    <Border Style="{StaticResource FormInput}">
                         <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
-                            <Label Text="🛠" FontSize="18" VerticalOptions="Center" />
+                            <Image Source="gira_activity.png" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" />
                             <VerticalStackLayout Grid.Column="1" Spacing="0">
                                 <Label Text="Actividad"
                                        FontSize="12"
@@ -79,15 +71,14 @@
                                 <Picker x:Name="ActividadPicker"
                                         Title="Selecciona una actividad"
                                         ItemDisplayBinding="{Binding Nombre}"
-                                        BackgroundColor="Transparent"
-                                        FontSize="13" />
+                                        BackgroundColor="Transparent" FontSize="15" MinimumHeightRequest="48" />
                             </VerticalStackLayout>
                         </Grid>
                     </Border>
 
-                    <Border Style="{StaticResource InputBorder}">
+                    <Border Style="{StaticResource FormInput}">
                         <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
-                            <Label Text="📍" FontSize="18" VerticalOptions="Center" />
+                            <Image Source="gira_pin.png" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" />
                             <VerticalStackLayout Grid.Column="1" Spacing="0">
                                 <Label Text="Sede"
                                        FontSize="12"
@@ -96,13 +87,12 @@
                                 <Picker x:Name="SedePicker"
                                         Title="Selecciona una sede"
                                         ItemDisplayBinding="{Binding Nombre}"
-                                        BackgroundColor="Transparent"
-                                        FontSize="13" />
+                                        BackgroundColor="Transparent" FontSize="15" MinimumHeightRequest="48" />
                             </VerticalStackLayout>
                         </Grid>
                     </Border>
 
-                    <Border Style="{StaticResource InputBorder}">
+                    <Border Style="{StaticResource FormInput}">
                         <VerticalStackLayout Spacing="2">
                             <Label Text="Observación (opcional)"
                                    FontSize="12"
@@ -112,14 +102,14 @@
                                     Placeholder="Describe brevemente el registro"
                                     AutoSize="TextChanges"
                                     BackgroundColor="Transparent"
-                                    FontSize="13"
-                                    MaximumHeightRequest="100" />
+                                   
+                                    MaximumHeightRequest="100" FontSize="15" />
                         </VerticalStackLayout>
                     </Border>
                 </VerticalStackLayout>
 
                 <Button x:Name="ContinuarButton"
-                        Text="Continuar  →"
+                        Text="Continuar"
                         Style="{StaticResource PrimaryButton}"
                         Clicked="OnContinuarClicked" />
 

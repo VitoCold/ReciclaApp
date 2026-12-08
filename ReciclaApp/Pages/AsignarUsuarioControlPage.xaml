@@ -6,32 +6,34 @@
              Shell.NavBarIsVisible="False">
 
     <Grid RowDefinitions="Auto,*">
-        <Grid Style="{StaticResource AppHeader}" ColumnDefinitions="Auto,*">
+        <Grid Style="{StaticResource AppHeader}" ColumnDefinitions="48,*,48">
             <Border  Style="{StaticResource HeaderAction}" SemanticProperties.Description="Volver">
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnBackTapped" />
                 </Border.GestureRecognizers>
                 <Image Source="gira_back.png" Aspect="AspectFit" />
             </Border>
-            <Label Grid.Column="1" Text="Asignar persona" Style="{StaticResource HeaderTitle}" />
+            <Label Grid.Column="1" Text="Asignar persona" Style="{StaticResource HeaderTitle}"  HorizontalTextAlignment="Center" />
         </Grid>
 
         <ScrollView Grid.Row="1">
             <VerticalStackLayout Padding="18,18,18,30" Spacing="14">
                 <VerticalStackLayout Spacing="3">
-                    <Label Text="Equipo del control" Style="{StaticResource PageTitle}" FontSize="22" />
+                    <Label Text="Equipo del control" Style="{StaticResource PageTitle}" FontSize="22"  HorizontalTextAlignment="Center" />
                     <Label Text="Agrega registradores o un responsable sustituto con una vigencia definida." Style="{StaticResource MutedText}" />
                 </VerticalStackLayout>
 
                 <Border x:Name="ErrorBorder" IsVisible="False" BackgroundColor="{StaticResource ColorDangerSoft}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="12,9">
-                    <Label x:Name="ErrorLabel" TextColor="{StaticResource ColorDanger}" FontSize="12" />
+                    <Label x:Name="ErrorLabel" TextColor="{StaticResource ColorDanger}" FontSize="14" />
                 </Border>
 
+<Border Style="{StaticResource FormCard}"><VerticalStackLayout Spacing="12">
+<Grid ColumnDefinitions="24,*" ColumnSpacing="8"><Image Source="gira_team.png" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" /><Label Grid.Column="1" Text="Persona y rol" Style="{StaticResource SectionTitle}" /></Grid>
                 <VerticalStackLayout Spacing="6">
                     <Label Text="Rol dentro del control" Style="{StaticResource FieldLabel}" />
-                    <Border Style="{StaticResource InputBorder}">
-                        <Picker x:Name="RolPicker" Title="Selecciona un rol" SelectedIndexChanged="OnRolChanged">
-                            <Picker.Items>
+                    <Border Style="{StaticResource FormInput}">
+                        <Picker x:Name="RolPicker" Title="Selecciona un rol" SelectedIndexChanged="OnRolChanged" FontSize="15" MinimumHeightRequest="48" >
+                            <Picker.Items FontSize="15" MinimumHeightRequest="48" >
                                 <x:String>REGISTRADOR</x:String>
                                 <x:String>RESPONSABLE</x:String>
                             </Picker.Items>
@@ -41,16 +43,20 @@
 
                 <VerticalStackLayout Spacing="6">
                     <Label Text="Persona" Style="{StaticResource FieldLabel}" />
-                    <Border Style="{StaticResource InputBorder}">
-                        <Picker x:Name="UsuarioPicker" Title="Selecciona una persona" ItemDisplayBinding="{Binding Nombre}" />
+                    <Border Style="{StaticResource FormInput}">
+                        <Picker x:Name="UsuarioPicker" Title="Selecciona una persona" ItemDisplayBinding="{Binding Nombre}" FontSize="15" MinimumHeightRequest="48" />
                     </Border>
                 </VerticalStackLayout>
 
+
+</VerticalStackLayout></Border>
+<Border Style="{StaticResource FormCard}"><VerticalStackLayout Spacing="12">
+<Grid ColumnDefinitions="24,*" ColumnSpacing="8"><Image Source="gira_calendar.png" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" /><Label Grid.Column="1" Text="Vigencia y responsabilidad" Style="{StaticResource SectionTitle}" /></Grid>
                 <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
                     <VerticalStackLayout Spacing="6">
                         <Label Text="Desde" Style="{StaticResource FieldLabel}" />
-                        <Border Style="{StaticResource InputBorder}">
-                            <DatePicker x:Name="FechaDesdePicker" />
+                        <Border Style="{StaticResource FormInput}">
+                            <DatePicker x:Name="FechaDesdePicker" FontSize="15" MinimumHeightRequest="48" />
                         </Border>
                     </VerticalStackLayout>
                     <VerticalStackLayout Grid.Column="1" Spacing="6">
@@ -58,8 +64,8 @@
                             <Label Text="Hasta" Style="{StaticResource FieldLabel}" VerticalOptions="Center" />
                             <Switch x:Name="TieneFechaHastaSwitch" Grid.Column="1" Toggled="OnFechaHastaToggled" />
                         </Grid>
-                        <Border Style="{StaticResource InputBorder}">
-                            <DatePicker x:Name="FechaHastaPicker" IsEnabled="False" Opacity="0.45" />
+                        <Border Style="{StaticResource FormInput}">
+                            <DatePicker x:Name="FechaHastaPicker" IsEnabled="False" Opacity="0.45" FontSize="15" MinimumHeightRequest="48" />
                         </Border>
                     </VerticalStackLayout>
                 </Grid>
@@ -72,6 +78,8 @@
                     <Switch x:Name="PrincipalSwitch" Grid.Column="1" VerticalOptions="Center" />
                 </Grid>
 
+
+</VerticalStackLayout></Border>
                 <Button x:Name="GuardarButton" Text="Asignar al control" Style="{StaticResource PrimaryButton}" Clicked="OnGuardarClicked" />
                 <ActivityIndicator x:Name="ActivityIndicator" IsVisible="False" IsRunning="False" HorizontalOptions="Center" />
             </VerticalStackLayout>
