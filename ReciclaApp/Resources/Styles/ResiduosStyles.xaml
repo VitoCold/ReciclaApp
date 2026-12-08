@@ -244,4 +244,71 @@
         <Setter Property="BackgroundColor" Value="Transparent" />
         <Setter Property="VerticalOptions" Value="Center" />
     </Style>
+    <!-- Estado de control: solo presentación; el código viene del dominio. -->
+    <Style x:Key="ControlStatusChip" TargetType="Border" BasedOn="{StaticResource Chip}">
+        <Setter Property="BackgroundColor" Value="#EDF0F4" />
+        <Setter Property="Padding" Value="10,6" />
+        <Setter Property="HorizontalOptions" Value="Start" />
+        <Style.Triggers>
+            <DataTrigger TargetType="Border" Binding="{Binding EstadoCodigo}" Value="BORRADOR">
+                <Setter Property="BackgroundColor" Value="#EDF0F4" />
+            </DataTrigger>
+            <DataTrigger TargetType="Border" Binding="{Binding EstadoCodigo}" Value="PENDIENTE_REVISION">
+                <Setter Property="BackgroundColor" Value="#FFF4DC" />
+            </DataTrigger>
+            <DataTrigger TargetType="Border" Binding="{Binding EstadoCodigo}" Value="OBSERVADO">
+                <Setter Property="BackgroundColor" Value="#FEE9E7" />
+            </DataTrigger>
+            <DataTrigger TargetType="Border" Binding="{Binding EstadoCodigo}" Value="APROBADO">
+                <Setter Property="BackgroundColor" Value="#EAF2FF" />
+            </DataTrigger>
+            <DataTrigger TargetType="Border" Binding="{Binding EstadoCodigo}" Value="ACTIVO">
+                <Setter Property="BackgroundColor" Value="#E8F7EE" />
+            </DataTrigger>
+            <DataTrigger TargetType="Border" Binding="{Binding EstadoCodigo}" Value="FINALIZADO">
+                <Setter Property="BackgroundColor" Value="#E3F1F3" />
+            </DataTrigger>
+            <DataTrigger TargetType="Border" Binding="{Binding EstadoCodigo}" Value="ANULADO">
+                <Setter Property="BackgroundColor" Value="#F1F2F4" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="ControlStatusText" TargetType="Label">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="#475569" />
+        <Style.Triggers>
+            <DataTrigger TargetType="Label" Binding="{Binding EstadoCodigo}" Value="BORRADOR">
+                <Setter Property="TextColor" Value="#475569" />
+            </DataTrigger>
+            <DataTrigger TargetType="Label" Binding="{Binding EstadoCodigo}" Value="PENDIENTE_REVISION">
+                <Setter Property="TextColor" Value="#805400" />
+            </DataTrigger>
+            <DataTrigger TargetType="Label" Binding="{Binding EstadoCodigo}" Value="OBSERVADO">
+                <Setter Property="TextColor" Value="#B42318" />
+            </DataTrigger>
+            <DataTrigger TargetType="Label" Binding="{Binding EstadoCodigo}" Value="APROBADO">
+                <Setter Property="TextColor" Value="#0753B7" />
+            </DataTrigger>
+            <DataTrigger TargetType="Label" Binding="{Binding EstadoCodigo}" Value="ACTIVO">
+                <Setter Property="TextColor" Value="#087A40" />
+            </DataTrigger>
+            <DataTrigger TargetType="Label" Binding="{Binding EstadoCodigo}" Value="FINALIZADO">
+                <Setter Property="TextColor" Value="#245760" />
+            </DataTrigger>
+            <DataTrigger TargetType="Label" Binding="{Binding EstadoCodigo}" Value="ANULADO">
+                <Setter Property="TextColor" Value="#515A68" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="SecondaryActionButton" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="White" />
+        <Setter Property="TextColor" Value="{StaticResource PrimaryBlue}" />
+        <Setter Property="BorderColor" Value="{StaticResource PrimaryBlue}" />
+        <Setter Property="BorderWidth" Value="1" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="MinimumHeightRequest" Value="48" />
+    </Style>
 </ResourceDictionary>

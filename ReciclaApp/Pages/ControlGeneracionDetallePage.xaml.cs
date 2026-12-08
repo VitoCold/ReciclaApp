@@ -80,6 +80,7 @@ public partial class ControlGeneracionDetallePage : ContentPage
     private void PintarControl(ControlGeneracionDetalleDto control, IReadOnlyCollection<RegistroControlListItemDto> registros)
     {
         CodigoLabel.Text = control.Codigo;
+        EstadoControlChip.BindingContext = control;
         EstadoLabel.Text = control.Estado;
         SedeEmpresaLabel.Text = $"{control.Sede} · {control.EmpresaResponsable}";
         ProyectoLabel.Text = control.Proyecto;
