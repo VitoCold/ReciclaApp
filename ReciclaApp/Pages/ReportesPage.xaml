@@ -135,10 +135,10 @@
                                          Spacing="8">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate>
-                                <Border Style="{StaticResource SoftCard}">
-                                    <VerticalStackLayout Spacing="8">
+                                <Border Style="{StaticResource SoftCard}" Padding="14,12">
+                                    <VerticalStackLayout Spacing="6">
                                         <Label Text="{Binding Unidad}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource ColorPrimary}" />
-                                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="7">
+                                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="5">
                                             <VerticalStackLayout Spacing="0">
                                                 <Label Text="Generado" Style="{StaticResource TinyMutedText}" />
                                                 <Label Text="{Binding Generado}" FontAttributes="Bold" />
@@ -202,7 +202,7 @@
                         <VerticalStackLayout BindableLayout.ItemsSource="{Binding Conciliacion}" Spacing="8">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate>
-                                    <Border Style="{StaticResource SoftCard}">
+                                    <Border Style="{StaticResource SoftCard}" Padding="14,12">
                                         <Grid ColumnDefinitions="Auto,*,*" ColumnSpacing="12">
                                             <Label Text="{Binding Unidad}" FontAttributes="Bold" TextColor="{StaticResource ColorPrimary}" VerticalOptions="Center" />
                                             <VerticalStackLayout Grid.Column="1" Spacing="1">
@@ -225,10 +225,10 @@
                         <VerticalStackLayout BindableLayout.ItemsSource="{Binding Destino}" Spacing="8">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate>
-                                    <Border Style="{StaticResource SoftCard}">
-                                        <VerticalStackLayout Spacing="7">
+                                    <Border Style="{StaticResource SoftCard}" Padding="14,12">
+                                        <VerticalStackLayout Spacing="5">
                                             <Label Text="{Binding Unidad}" FontAttributes="Bold" TextColor="{StaticResource ColorPrimary}" />
-                                            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                                            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6">
                                                 <VerticalStackLayout Spacing="1">
                                                     <Label Text="Valorizado" Style="{StaticResource TinyMutedText}" />
                                                     <Label Text="{Binding Valorizado}" FontAttributes="Bold" />
@@ -264,29 +264,28 @@
                         <VerticalStackLayout BindableLayout.ItemsSource="{Binding Detalle}" Spacing="8">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate>
-                                    <Border Style="{StaticResource SoftCard}">
-                                        <VerticalStackLayout Spacing="7">
+                                    <Border Style="{StaticResource SoftCard}" Padding="14,12">
+                                        <VerticalStackLayout Spacing="5">
                                             <Grid ColumnDefinitions="*,Auto">
                                                 <VerticalStackLayout Spacing="1">
-                                                    <Label Text="{Binding Residuo}" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource ColorText}" />
+                                                    <Label Text="{Binding Residuo}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource ColorText}" />
                                                     <Label Text="{Binding Clasificacion}" Style="{StaticResource TinyMutedText}" />
                                                 </VerticalStackLayout>
-                                                <Label Grid.Column="1" Text="{Binding Generado}" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource ColorPrimary}" />
+                                                <Label Grid.Column="1" Text="{Binding Generado}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource ColorPrimary}" />
                                             </Grid>
 
-                                            <Label Text="{Binding Contexto}" Style="{StaticResource MutedText}" />
-                                            <Label Text="{Binding EmpresaProyecto}" Style="{StaticResource TinyMutedText}" />
+                                            <Label Style="{StaticResource MutedText}" ><Label.FormattedText><FormattedString><Span Text="{Binding Contexto}" /><Span Text=" · " /><Span Text="{Binding EmpresaProyecto}" /></FormattedString></Label.FormattedText></Label>
                                             <Label Text="{Binding RegistroTexto}" Style="{StaticResource TinyMutedText}" />
 
                                             <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6">
                                                 <Border BackgroundColor="#F1F5F9" Stroke="Transparent" Padding="7,5">
-                                                    <Label Text="{Binding Almacenado}" FontSize="9" HorizontalTextAlignment="Center" />
+                                                    <Label Text="{Binding Almacenado}" FontSize="12" HorizontalTextAlignment="Center" />
                                                 </Border>
                                                 <Border Grid.Column="1" BackgroundColor="#F1F5F9" Stroke="Transparent" Padding="7,5">
-                                                    <Label Text="{Binding Retirado}" FontSize="9" HorizontalTextAlignment="Center" />
+                                                    <Label Text="{Binding Retirado}" FontSize="12" HorizontalTextAlignment="Center" />
                                                 </Border>
                                                 <Border Grid.Column="2" BackgroundColor="#F1F5F9" Stroke="Transparent" Padding="7,5">
-                                                    <Label Text="{Binding Saldo}" FontSize="9" HorizontalTextAlignment="Center" />
+                                                    <Label Text="{Binding Saldo}" FontSize="12" HorizontalTextAlignment="Center" />
                                                 </Border>
                                             </Grid>
 

@@ -46,24 +46,27 @@
 
                         <CollectionView.ItemTemplate>
                             <DataTemplate>
-                                <Border Style="{StaticResource SoftCard}" Margin="0,0,0,10">
-                                    <VerticalStackLayout Spacing="7">
+                                <Border Style="{StaticResource SoftCard}" Margin="0,0,0,10" Padding="14,12">
+                                    <VerticalStackLayout Spacing="5">
                                         <Grid ColumnDefinitions="*,Auto">
                                             <VerticalStackLayout Spacing="1">
-                                                <Label Text="{Binding Nombre}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource ColorText}" />
-                                                <Label Text="{Binding SedeTexto}" Style="{StaticResource TinyMutedText}" />
+                                                <Label Text="{Binding Nombre}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource ColorText}" />
+                                                <Label Text="{Binding SedeTexto}" Style="{StaticResource MutedText}" />
                                             </VerticalStackLayout>
-                                            <Border Grid.Column="1" Style="{StaticResource Chip}" BackgroundColor="{StaticResource ColorBlueSoft}">
-                                                <Label Text="{Binding EstadoTexto}" FontSize="10" FontAttributes="Bold" TextColor="{StaticResource ColorPrimary}" />
-                                            </Border>
+                                            <Border Grid.Column="1" Style="{StaticResource Chip}" BackgroundColor="#EDF0F4" Padding="8,4" VerticalOptions="Start">
+    <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding EstadoTexto}" Value="Activo"><Setter Property="BackgroundColor" Value="{StaticResource ColorSuccessSoft}" /></DataTrigger></Border.Triggers>
+    <Label Text="{Binding EstadoTexto}" FontSize="12" FontAttributes="Bold" TextColor="#475569">
+        <Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding EstadoTexto}" Value="Activo"><Setter Property="TextColor" Value="{StaticResource ColorAccent}" /></DataTrigger></Label.Triggers>
+    </Label>
+</Border>
                                         </Grid>
 
                                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                                            <Label Text="{Binding CodigoTexto}" FontSize="11" TextColor="{StaticResource ColorMuted}" />
-                                            <Label Grid.Column="1" Text="{Binding TipoTexto}" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource ColorPrimary}" />
+                                            <Label Text="{Binding CodigoTexto}" FontSize="13" TextColor="{StaticResource ColorMuted}" />
+                                            <Label Grid.Column="1" Text="{Binding TipoTexto}" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource ColorPrimary}" />
                                         </Grid>
 
-                                        <Label Text="{Binding UsoTexto}" Style="{StaticResource TinyMutedText}" />
+                                        <Label Text="{Binding UsoTexto}" Style="{StaticResource MutedText}" />
 
                                         <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
                                             <Button Text="Editar"
@@ -72,7 +75,7 @@
                                                     Clicked="OnEditarClicked" />
                                             <Button Grid.Column="1"
                                                     Text="{Binding AccionEstadoTexto}"
-                                                    Style="{StaticResource SmallPrimaryButton}"
+                                                    Style="{StaticResource SecondaryActionButton}" FontSize="14"
                                                     CommandParameter="{Binding PuntoResiduoId}"
                                                     Clicked="OnEstadoClicked" />
                                         </Grid>

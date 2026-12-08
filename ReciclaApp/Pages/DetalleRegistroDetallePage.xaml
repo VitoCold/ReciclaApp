@@ -133,8 +133,8 @@
                                          Spacing="10">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate>
-                                <Border Style="{StaticResource SoftCard}">
-                                    <VerticalStackLayout Spacing="10">
+                                <Border Style="{StaticResource SoftCard}" Padding="14,12">
+                                    <VerticalStackLayout Spacing="5">
                                         <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
                                             <Border WidthRequest="44"
                                                     HeightRequest="44"
@@ -143,24 +143,21 @@
                                                 <Border.StrokeShape>
                                                     <RoundRectangle CornerRadius="12" />
                                                 </Border.StrokeShape>
-                                                <Label Text="♻"
-                                                       FontSize="22"
-                                                       HorizontalOptions="Center"
-                                                       VerticalOptions="Center" />
+                                                <Image Source="gira_trash.png" WidthRequest="22" HeightRequest="22" HorizontalOptions="Center" VerticalOptions="Center" />
                                             </Border>
 
                                             <VerticalStackLayout Grid.Column="1"
                                                                  Spacing="2"
                                                                  VerticalOptions="Center">
                                                 <Label Text="{Binding Nombre}"
-                                                       FontAttributes="Bold"
+                                                       FontSize="16" FontAttributes="Bold"
                                                        TextColor="{StaticResource ColorText}" />
                                                 <Label Text="{Binding Clasificacion}"
                                                        TextColor="{Binding ClasificacionColor}"
-                                                       FontSize="11"
+                                                       FontSize="12"
                                                        FontAttributes="Bold" />
                                                 <Label Text="{Binding Observacion}"
-                                                       Style="{StaticResource TinyMutedText}"
+                                                       Style="{StaticResource MutedText}"
                                                        IsVisible="{Binding TieneObservacion}" />
                                             </VerticalStackLayout>
 
@@ -170,11 +167,11 @@
                                                                  VerticalOptions="Center">
                                                 <Label Text="{Binding CantidadTexto}"
                                                        FontAttributes="Bold"
-                                                       FontSize="12"
+                                                       FontSize="15"
                                                        TextColor="{StaticResource ColorText}"
                                                        HorizontalOptions="End" />
                                                 <Label Text="{Binding FotosTexto}"
-                                                       Style="{StaticResource TinyMutedText}"
+                                                       Style="{StaticResource MutedText}"
                                                        HorizontalOptions="End" />
                                             </VerticalStackLayout>
                                         </Grid>
@@ -381,19 +378,19 @@
                                                 Stroke="{StaticResource ColorBorder}"
                                                 StrokeShape="RoundRectangle 12"
                                                 Padding="10">
-                                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
-                                                <Label Text="📎" FontSize="18" />
+                                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="5">
+                                                <Image Source="gira_clipboard.png" WidthRequest="20" HeightRequest="20" VerticalOptions="Center" />
                                                 <VerticalStackLayout Grid.Column="1" Spacing="1">
                                                     <Label Text="{Binding NombreArchivo}"
                                                            FontAttributes="Bold"
                                                            FontSize="12"
                                                            TextColor="{StaticResource ColorText}" />
                                                     <Label Text="{Binding TipoEvidencia}"
-                                                           Style="{StaticResource TinyMutedText}" />
+                                                           Style="{StaticResource MutedText}" />
                                                 </VerticalStackLayout>
                                                 <Label Grid.Column="2"
                                                        Text="{Binding FechaTexto}"
-                                                       Style="{StaticResource TinyMutedText}"
+                                                       Style="{StaticResource MutedText}"
                                                        VerticalOptions="Center" />
                                             </Grid>
                                         </Border>

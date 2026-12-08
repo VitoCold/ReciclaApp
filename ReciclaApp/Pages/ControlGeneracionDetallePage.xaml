@@ -97,7 +97,7 @@
                             <VerticalStackLayout x:Name="UsuariosLayout" BindableLayout.ItemsSource="{Binding Usuarios}">
                                 <BindableLayout.ItemTemplate>
                                     <DataTemplate>
-                                        <Grid ColumnDefinitions="*,Auto" Padding="0,7">
+                                        <Grid ColumnDefinitions="*,Auto" Padding="0,5">
                                             <VerticalStackLayout Spacing="1">
                                                 <Label Text="{Binding NombreUsuario}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource ColorText}" />
                                                 <Label FontSize="13" TextColor="{StaticResource ColorMuted}">
@@ -130,7 +130,7 @@
                                 </BindableLayout.EmptyView>
                                 <BindableLayout.ItemTemplate>
                                     <DataTemplate>
-                                        <Grid ColumnDefinitions="*,Auto" Padding="0,9">
+                                        <Grid ColumnDefinitions="*,Auto" Padding="0,6" MinimumHeightRequest="48">
                                             <Grid.GestureRecognizers>
                                                 <TapGestureRecognizer Tapped="OnRegistroTapped" CommandParameter="{Binding RegistroId}" />
                                             </Grid.GestureRecognizers>
@@ -149,7 +149,7 @@
                                             </VerticalStackLayout>
                                             <VerticalStackLayout Grid.Column="1" Spacing="2" HorizontalOptions="End" VerticalOptions="Center">
                                                 <Label Text="{Binding Estado}" TextColor="{StaticResource ColorPrimary}" FontSize="12" FontAttributes="Bold" HorizontalTextAlignment="End" />
-                                                <Label Text="Ver ›" TextColor="{StaticResource ColorMuted}" FontSize="12" HorizontalTextAlignment="End" />
+                                                <Image Source="gira_chevron_blue.png" WidthRequest="18" HeightRequest="18" HorizontalOptions="End" />
                                             </VerticalStackLayout>
                                         </Grid>
                                     </DataTemplate>

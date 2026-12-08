@@ -124,53 +124,13 @@
 
                         <CollectionView.ItemTemplate>
                             <DataTemplate>
-                                <Border Style="{StaticResource SoftCard}"
-                                        Margin="0,0,0,12">
-                                    <Border.GestureRecognizers>
-                                        <TapGestureRecognizer Tapped="OnRegistroTapped"
-                                                              CommandParameter="{Binding RegistroId}" />
-                                    </Border.GestureRecognizers>
-
-                                    <Grid ColumnDefinitions="Auto,*,Auto"
-                                          ColumnSpacing="12">
-                                        <Label Text="📅"
-                                               FontSize="18"
-                                               VerticalOptions="Start" />
-
-                                        <VerticalStackLayout Grid.Column="1" Spacing="3">
-                                            <Label Text="{Binding FechaRegistro, StringFormat='{0:dd/MM/yyyy HH:mm}'}"
-                                                   FontAttributes="Bold"
-                                                   FontSize="13"
-                                                   TextColor="{StaticResource ColorText}" />
-
-                                            <Label FontSize="12"
-                                                   TextColor="{StaticResource ColorMuted}">
-                                                <Label.FormattedText>
-                                                    <FormattedString>
-                                                        <Span Text="{Binding Proyecto}" />
-                                                        <Span Text=" · " />
-                                                        <Span Text="{Binding Actividad}" />
-                                                    </FormattedString>
-                                                </Label.FormattedText>
-                                            </Label>
-
-                                            <Label FontSize="11"
-                                                   TextColor="{StaticResource ColorMuted}">
-                                                <Label.FormattedText>
-                                                    <FormattedString>
-                                                        <Span Text="{Binding Sede}" />
-                                                        <Span Text=" · " />
-                                                        <Span Text="{Binding CantidadResiduos}" />
-                                                        <Span Text=" residuos" />
-                                                    </FormattedString>
-                                                </Label.FormattedText>
-                                            </Label>
-                                        </VerticalStackLayout>
-
-                                        <VerticalStackLayout Grid.Column="2"
-                                                             Spacing="5"
-                                                             HorizontalOptions="End">
-                                            <Border Style="{StaticResource Chip}"
+    <Border Style="{StaticResource SoftCard}" Margin="0,0,0,10" Padding="14,12">
+        <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnRegistroTapped" CommandParameter="{Binding RegistroId}" /></Border.GestureRecognizers>
+        <VerticalStackLayout Spacing="5">
+            
+<Grid ColumnDefinitions="*,Auto,18" ColumnSpacing="8">
+    <Label Text="{Binding Proyecto}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource ColorText}" VerticalOptions="Center" />
+    <Border Grid.Column="1" Padding="8,4" VerticalOptions="Center" Style="{StaticResource Chip}"
                                                     BackgroundColor="{StaticResource ColorBlueSoft}">
                                                 <Border.Triggers>
                                                     <DataTrigger TargetType="Border"
@@ -207,7 +167,7 @@
 
                                                 <Label Text="{Binding Estado}"
                                                        TextColor="{StaticResource ColorPrimary}"
-                                                       FontSize="10"
+                                                       FontSize="12" MaximumWidthRequest="120" LineBreakMode="WordWrap"
                                                        FontAttributes="Bold">
                                                     <Label.Triggers>
                                                         <DataTrigger TargetType="Label"
@@ -243,16 +203,14 @@
                                                     </Label.Triggers>
                                                 </Label>
                                             </Border>
-
-                                            <Label Text="Ver detalle ›"
-                                                   TextColor="{StaticResource ColorPrimary}"
-                                                   FontSize="11"
-                                                   FontAttributes="Bold"
-                                                   HorizontalOptions="End" />
-                                        </VerticalStackLayout>
-                                    </Grid>
-                                </Border>
-                            </DataTemplate>
+    <Image Source="gira_chevron_blue.png" WidthRequest="18" HeightRequest="18" VerticalOptions="Center" Grid.Column="2" />
+</Grid>
+<Label Text="{Binding Actividad}" Style="{StaticResource BodyText}" FontSize="14" />
+<Grid ColumnDefinitions="18,*" ColumnSpacing="6"><Image Source="gira_calendar.png" WidthRequest="18" HeightRequest="18" VerticalOptions="Center"  /><Label Text="{Binding FechaRegistro, StringFormat='{0:dd/MM/yyyy HH:mm}'}" Grid.Column="1" Style="{StaticResource MutedText}" /></Grid>
+<Grid ColumnDefinitions="18,*" ColumnSpacing="6"><Image Source="gira_pin.png" WidthRequest="18" HeightRequest="18" VerticalOptions="Center"  /><Label Grid.Column="1" Style="{StaticResource MutedText}"><Label.FormattedText><FormattedString><Span Text="{Binding Sede}" /><Span Text=" · " /><Span Text="{Binding CantidadResiduos}" /><Span Text=" residuos" /></FormattedString></Label.FormattedText></Label></Grid>
+        </VerticalStackLayout>
+    </Border>
+</DataTemplate>
                         </CollectionView.ItemTemplate>
                     </CollectionView>
                 </RefreshView>

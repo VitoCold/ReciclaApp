@@ -64,23 +64,19 @@
                         <VerticalStackLayout x:Name="ItemsLayout" BindableLayout.ItemsSource="{Binding Items}" Spacing="0">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate>
-                                    <Border Stroke="#E5E7EB" StrokeShape="RoundRectangle 10" Padding="10" Margin="0,0,0,8">
-                                        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="7">
-                                            <CheckBox Grid.RowSpan="3"
+                                    <Border Stroke="#E5E7EB" StrokeShape="RoundRectangle 10" Padding="12,10" Margin="0,0,0,8">
+                                        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="5">
+                                            <CheckBox Grid.RowSpan="2"
                                                       IsChecked="{Binding Seleccionado, Mode=TwoWay}"
                                                       CheckedChanged="OnSeleccionChanged"
                                                       VerticalOptions="Center" />
                                             <VerticalStackLayout Grid.Column="1" Spacing="1">
-                                                <Label Text="{Binding Residuo}" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource ColorText}" />
-                                                <Label Text="{Binding OrigenTexto}" FontSize="10" TextColor="{StaticResource ColorMuted}" />
+                                                <Label Text="{Binding Residuo}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource ColorText}" />
+                                                <Label Text="{Binding OrigenTexto}" FontSize="13" TextColor="{StaticResource ColorMuted}" />
+                                            <Label Text="{Binding DisponibleTexto}" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource ColorPrimary}" />
                                             </VerticalStackLayout>
 
-                                            <Label Grid.Row="1" Grid.Column="1"
-                                                   Text="{Binding DisponibleTexto}"
-                                                   FontSize="10"
-                                                   TextColor="{StaticResource ColorPrimary}" />
-
-                                            <Grid Grid.Row="2" Grid.Column="1" ColumnDefinitions="*,*" ColumnSpacing="8">
+                                            <Grid Grid.Row="1" Grid.Column="1" ColumnDefinitions="*,*" ColumnSpacing="8">
                                                 <VerticalStackLayout Spacing="2">
                                                     <Label Text="Tipo de retiro" Style="{StaticResource TinyMutedText}" />
                                                     <Picker ItemsSource="{Binding TiposRetiro}"

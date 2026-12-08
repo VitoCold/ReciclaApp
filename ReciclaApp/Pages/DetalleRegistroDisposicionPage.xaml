@@ -151,20 +151,20 @@
                             <CollectionView.ItemTemplate>
                                 <DataTemplate>
                                     <Border Style="{StaticResource SoftCard}"
-                                            Margin="0,0,0,10">
-                                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
-                                            <Label Text="📎" FontSize="20" VerticalOptions="Center" />
+                                            Margin="0,0,0,8" Padding="14,10">
+                                        <Grid ColumnDefinitions="20,*" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="2">
+                                            <Image Source="gira_clipboard.png" WidthRequest="20" HeightRequest="20" VerticalOptions="Center" />
                                             <VerticalStackLayout Grid.Column="1" Spacing="2">
                                                 <Label Text="{Binding NombreArchivo}"
                                                        FontAttributes="Bold"
                                                        TextColor="{StaticResource ColorText}"
-                                                       LineBreakMode="TailTruncation" />
+                                                       LineBreakMode="CharacterWrap" />
                                                 <Label Text="{Binding TipoEvidencia}"
-                                                       Style="{StaticResource TinyMutedText}" />
+                                                       Style="{StaticResource MutedText}" />
                                             </VerticalStackLayout>
-                                            <Label Grid.Column="2"
+                                            <Label Grid.Row="1" Grid.Column="1"
                                                    Text="{Binding CreadoUtc, StringFormat='{0:dd/MM/yyyy HH:mm}'}"
-                                                   Style="{StaticResource TinyMutedText}"
+                                                   Style="{StaticResource MutedText}"
                                                    VerticalOptions="Center" />
                                         </Grid>
                                     </Border>

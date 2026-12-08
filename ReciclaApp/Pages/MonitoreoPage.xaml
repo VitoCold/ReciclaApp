@@ -128,61 +128,23 @@
 
                         <CollectionView.ItemTemplate>
                             <DataTemplate>
-                                <Border Style="{StaticResource SoftCard}" Margin="0,0,0,10">
-                                    <Border.GestureRecognizers>
-                                        <TapGestureRecognizer Tapped="OnItemTapped"
-                                                              CommandParameter="{Binding RegistroResiduoId}" />
-                                    </Border.GestureRecognizers>
-
-                                    <VerticalStackLayout Spacing="7">
-                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                                            <VerticalStackLayout Spacing="1">
-                                                <Label Text="{Binding FechaTexto}" Style="{StaticResource TinyMutedText}" />
-                                                <Label Text="{Binding Residuo}"
-                                                       FontSize="15"
-                                                       FontAttributes="Bold"
-                                                       TextColor="{StaticResource ColorText}" />
-                                            </VerticalStackLayout>
-
-                                            <Border Grid.Column="1"
-                                                    Style="{StaticResource Chip}"
-                                                    BackgroundColor="{StaticResource ColorBlueSoft}"
-                                                    VerticalOptions="Start">
-                                                <Label Text="{Binding Clasificacion}"
-                                                       FontSize="10"
-                                                       FontAttributes="Bold"
-                                                       TextColor="{StaticResource ColorPrimary}" />
-                                            </Border>
-                                        </Grid>
-
-                                        <Label Text="{Binding CantidadTexto}"
-                                               FontSize="13"
-                                               FontAttributes="Bold"
-                                               TextColor="{StaticResource ColorText}" />
-
-                                        <Label Text="{Binding OrigenTexto}" Style="{StaticResource TinyMutedText}" />
-                                        <Label Text="{Binding UsuarioTexto}" Style="{StaticResource TinyMutedText}" />
-
-                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                                            <Label Text="{Binding EstadoOperativo}"
-                                                   FontSize="11"
-                                                   FontAttributes="Bold"
-                                                   TextColor="{StaticResource ColorPrimary}"
-                                                   VerticalOptions="Center" />
-                                            <Label Grid.Column="1"
-                                                   Text="{Binding EvidenciaTexto}"
-                                                   Style="{StaticResource TinyMutedText}"
-                                                   VerticalOptions="Center" />
-                                        </Grid>
-
-                                        <Label Text="Ver trazabilidad ›"
-                                               FontSize="11"
-                                               FontAttributes="Bold"
-                                               TextColor="{StaticResource ColorPrimary}"
-                                               HorizontalOptions="End" />
-                                    </VerticalStackLayout>
-                                </Border>
-                            </DataTemplate>
+    <Border Style="{StaticResource SoftCard}" Margin="0,0,0,10" Padding="14,12">
+        <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnItemTapped" CommandParameter="{Binding RegistroResiduoId}" /></Border.GestureRecognizers>
+        <VerticalStackLayout Spacing="5">
+            
+<Grid ColumnDefinitions="*,Auto,18" ColumnSpacing="8">
+    <Label Text="{Binding Residuo}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource ColorText}" />
+    <Border Grid.Column="1" Style="{StaticResource Chip}" BackgroundColor="{StaticResource ColorBlueSoft}" Padding="8,4" VerticalOptions="Center"><Label Text="{Binding Clasificacion}" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource ColorPrimary}" MaximumWidthRequest="120" LineBreakMode="WordWrap" HorizontalTextAlignment="Center" /></Border>
+    <Image Source="gira_chevron_blue.png" WidthRequest="18" HeightRequest="18" VerticalOptions="Center" Grid.Column="2" />
+</Grid>
+<Grid ColumnDefinitions="*,Auto" ColumnSpacing="8"><Label Text="{Binding CantidadTexto}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource ColorPrimary}" /><Label Text="{Binding FechaTexto}" Grid.Column="1" Style="{StaticResource MutedText}" VerticalOptions="Center" /></Grid>
+<Grid ColumnDefinitions="18,*" ColumnSpacing="6"><Image Source="gira_pin.png" WidthRequest="18" HeightRequest="18" VerticalOptions="Center"  /><Label Text="{Binding OrigenTexto}" Grid.Column="1" Style="{StaticResource MutedText}" /></Grid>
+<Grid ColumnDefinitions="18,*" ColumnSpacing="6"><Image Source="gira_user.png" WidthRequest="18" HeightRequest="18" VerticalOptions="Center"  /><Label Text="{Binding UsuarioTexto}" Grid.Column="1" Style="{StaticResource MutedText}" /></Grid>
+<BoxView HeightRequest="1" Color="{StaticResource BorderColor}" Margin="0,3,0,1" />
+<Label FontSize="13" TextColor="{StaticResource ColorPrimary}"><Label.FormattedText><FormattedString><Span Text="{Binding EstadoOperativo}" /><Span Text=" · " /><Span Text="{Binding EvidenciaTexto}" /></FormattedString></Label.FormattedText></Label>
+        </VerticalStackLayout>
+    </Border>
+</DataTemplate>
                         </CollectionView.ItemTemplate>
                     </CollectionView>
                 </RefreshView>

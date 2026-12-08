@@ -131,21 +131,21 @@
                             <VerticalStackLayout BindableLayout.ItemsSource="{Binding Detalles}">
                                 <BindableLayout.ItemTemplate>
                                     <DataTemplate>
-                                        <Border Stroke="#E5E7EB" StrokeShape="RoundRectangle 10" Padding="10" Margin="0,0,0,8">
+                                        <Border Stroke="#E5E7EB" StrokeShape="RoundRectangle 10" Padding="12,10" Margin="0,0,0,8">
                                             <VerticalStackLayout Spacing="4">
                                                 <Grid ColumnDefinitions="*,Auto">
                                                     <VerticalStackLayout Spacing="1">
-                                                        <Label Text="{Binding Residuo}" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource ColorText}" />
-                                                        <Label Text="{Binding OrigenTexto}" FontSize="10" TextColor="{StaticResource ColorMuted}" />
+                                                        <Label Text="{Binding Residuo}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource ColorText}" />
+                                                        <Label Text="{Binding OrigenTexto}" FontSize="13" TextColor="{StaticResource ColorMuted}" />
                                                     </VerticalStackLayout>
                                                     <Border Grid.Column="1" Style="{StaticResource Chip}" BackgroundColor="{StaticResource ColorBlueSoft}">
-                                                        <Label Text="{Binding TipoRetiro}" FontSize="10" FontAttributes="Bold" TextColor="{StaticResource ColorPrimary}" />
+                                                        <Label Text="{Binding TipoRetiro}" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource ColorPrimary}" />
                                                     </Border>
                                                 </Grid>
-                                                <Label Text="{Binding PesoTexto}" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource ColorPrimary}" />
-                                                <Label Text="{Binding ConciliacionTexto}" FontSize="10" TextColor="{StaticResource ColorMuted}" />
+                                                <Label Text="{Binding PesoTexto}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource ColorPrimary}" />
+                                                <Label Text="{Binding ConciliacionTexto}" FontSize="13" TextColor="{StaticResource ColorMuted}" />
                                                 <Button Text="Ver trazabilidad"
-                                                        Style="{StaticResource SmallPrimaryButton}"
+                                                        Style="{StaticResource SecondaryActionButton}"
                                                         CommandParameter="{Binding RegistroResiduoId}"
                                                         Clicked="OnVerTrazabilidadClicked" />
                                             </VerticalStackLayout>

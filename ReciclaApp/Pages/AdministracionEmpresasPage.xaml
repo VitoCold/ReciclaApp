@@ -43,24 +43,24 @@
                         </CollectionView.EmptyView>
                         <CollectionView.ItemTemplate>
                             <DataTemplate>
-                                <Border Style="{StaticResource SoftCard}" Margin="0,0,0,10">
-                                    <VerticalStackLayout Spacing="7">
+                                <Border Style="{StaticResource SoftCard}" Margin="0,0,0,10" Padding="14,12">
+                                    <VerticalStackLayout Spacing="5">
                                         <Grid ColumnDefinitions="*,Auto">
                                             <VerticalStackLayout Spacing="1">
-                                                <Label Text="{Binding Nombre}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource ColorText}" />
-                                                <Label Text="{Binding IdentificacionTexto}" Style="{StaticResource TinyMutedText}" />
+                                                <Label Text="{Binding Nombre}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource ColorText}" />
+                                                <Label Text="{Binding IdentificacionTexto}" Style="{StaticResource MutedText}" />
                                             </VerticalStackLayout>
                                             <Border Grid.Column="1" Style="{StaticResource Chip}" BackgroundColor="{StaticResource ColorBlueSoft}">
-                                                <Label Text="{Binding TipoTexto}" FontSize="10" FontAttributes="Bold" TextColor="{StaticResource ColorPrimary}" />
+                                                <Label Text="{Binding TipoTexto}" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource ColorPrimary}" />
                                             </Border>
                                         </Grid>
 
-                                        <Label Text="{Binding EstadoUsoTexto}" Style="{StaticResource TinyMutedText}" />
-                                        <Label Text="{Binding AutorizacionTexto}" Style="{StaticResource TinyMutedText}" IsVisible="{Binding EsEors}" />
+                                        <Label Text="{Binding EstadoUsoTexto}" Style="{StaticResource MutedText}" />
+                                        <Label Text="{Binding AutorizacionTexto}" Style="{StaticResource MutedText}" IsVisible="{Binding EsEors}" />
 
                                         <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
                                             <Button Text="Editar" Style="{StaticResource SmallPrimaryButton}" CommandParameter="{Binding EmpresaId}" Clicked="OnEditarClicked" />
-                                            <Button Grid.Column="1" Text="{Binding AccionEstadoTexto}" Style="{StaticResource SmallPrimaryButton}" CommandParameter="{Binding EmpresaId}" Clicked="OnEstadoClicked" />
+                                            <Button Grid.Column="1" Text="{Binding AccionEstadoTexto}" Style="{StaticResource SecondaryActionButton}" FontSize="14" CommandParameter="{Binding EmpresaId}" Clicked="OnEstadoClicked" />
                                         </Grid>
                                     </VerticalStackLayout>
                                 </Border>

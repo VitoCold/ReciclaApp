@@ -17,123 +17,123 @@
         </Grid>
 
         <ScrollView Grid.Row="1">
-            <VerticalStackLayout Padding="18,18,18,34" Spacing="14">
+            <VerticalStackLayout Padding="18,18,18,24" Spacing="9">
                 <VerticalStackLayout Spacing="2">
                     <Label Text="Maestros y configuración" Style="{StaticResource PageTitle}" FontSize="22" />
                     <Label Text="Configura los datos que alimentan la operación de GIRA." Style="{StaticResource MutedText}" />
                 </VerticalStackLayout>
 
-                <Border Style="{StaticResource SoftCard}">
+                <Border Style="{StaticResource SoftCard}" Padding="12,10">
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnUsuariosTapped" />
                     </Border.GestureRecognizers>
-                    <Grid ColumnDefinitions="44,*,Auto" ColumnSpacing="10">
-                        <Label Text="👥" FontSize="24" VerticalOptions="Center" />
+                    <Grid ColumnDefinitions="32,*,20" ColumnSpacing="10">
+                        <Image Source="gira_team.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" />
                         <VerticalStackLayout Grid.Column="1" Spacing="2">
                             <Label Text="Usuarios" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource ColorText}" />
-                            <Label Text="Roles, estado y acceso" Style="{StaticResource TinyMutedText}" />
+                            <Label Text="Roles, estado y acceso" Style="{StaticResource MutedText}" />
                         </VerticalStackLayout>
-                        <Label Grid.Column="2" Text="Administrar ›" TextColor="{StaticResource ColorPrimary}" FontSize="11" FontAttributes="Bold" VerticalOptions="Center" />
+                        <Image Grid.Column="2" Source="gira_chevron_blue.png" WidthRequest="18" HeightRequest="18" VerticalOptions="Center" />
                     </Grid>
                 </Border>
 
                 <Label Text="Maestros operativos" Style="{StaticResource SectionTitle}" />
 
-                <Border Style="{StaticResource SoftCard}">
+                <Border Style="{StaticResource SoftCard}" Padding="12,10">
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnSedesTapped" />
                     </Border.GestureRecognizers>
-                    <Grid ColumnDefinitions="44,*,Auto" ColumnSpacing="10">
-                        <Label Text="🏢" FontSize="22" VerticalOptions="Center" />
+                    <Grid ColumnDefinitions="32,*,20" ColumnSpacing="10">
+                        <Image Source="gira_building.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" />
                         <VerticalStackLayout Grid.Column="1">
                             <Label Text="Sedes" FontAttributes="Bold" TextColor="{StaticResource ColorText}" />
-                            <Label Text="Maestro de sedes operativas" Style="{StaticResource TinyMutedText}" />
+                            <Label Text="Maestro de sedes operativas" Style="{StaticResource MutedText}" />
                         </VerticalStackLayout>
-                        <Label Grid.Column="2" Text="Administrar ›" TextColor="{StaticResource ColorPrimary}" FontSize="11" FontAttributes="Bold" VerticalOptions="Center" />
+                        <Image Grid.Column="2" Source="gira_chevron_blue.png" WidthRequest="18" HeightRequest="18" VerticalOptions="Center" />
                     </Grid>
                 </Border>
 
-                <Border Style="{StaticResource SoftCard}">
+                <Border Style="{StaticResource SoftCard}" Padding="12,10">
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnPuntosTapped" />
                     </Border.GestureRecognizers>
-                    <Grid ColumnDefinitions="44,*,Auto" ColumnSpacing="10">
-                        <Label Text="📍" FontSize="22" VerticalOptions="Center" />
+                    <Grid ColumnDefinitions="32,*,20" ColumnSpacing="10">
+                        <Image Source="gira_pin.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" />
                         <VerticalStackLayout Grid.Column="1">
                             <Label Text="Puntos de residuo" FontAttributes="Bold" TextColor="{StaticResource ColorText}" />
-                            <Label Text="Generación, almacenamiento y ambos" Style="{StaticResource TinyMutedText}" />
+                            <Label Text="Generación, almacenamiento y ambos" Style="{StaticResource MutedText}" />
                         </VerticalStackLayout>
-                        <Label Grid.Column="2" Text="Administrar ›" TextColor="{StaticResource ColorPrimary}" FontSize="11" FontAttributes="Bold" VerticalOptions="Center" />
+                        <Image Grid.Column="2" Source="gira_chevron_blue.png" WidthRequest="18" HeightRequest="18" VerticalOptions="Center" />
                     </Grid>
                 </Border>
 
-                <Border Style="{StaticResource SoftCard}">
+                <Border Style="{StaticResource SoftCard}" Padding="12,10">
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnProyectosTapped" />
                     </Border.GestureRecognizers>
-                    <Grid ColumnDefinitions="44,*,Auto" ColumnSpacing="10">
-                        <Label Text="📁" FontSize="22" VerticalOptions="Center" />
+                    <Grid ColumnDefinitions="32,*,20" ColumnSpacing="10">
+                        <Image Source="gira_folder.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" />
                         <VerticalStackLayout Grid.Column="1">
                             <Label Text="Proyectos" FontAttributes="Bold" TextColor="{StaticResource ColorText}" />
-                            <Label Text="Estructura principal de los Controles" Style="{StaticResource TinyMutedText}" />
+                            <Label Text="Estructura principal de los Controles" Style="{StaticResource MutedText}" />
                         </VerticalStackLayout>
-                        <Label Grid.Column="2" Text="Administrar ›" TextColor="{StaticResource ColorPrimary}" FontSize="11" FontAttributes="Bold" VerticalOptions="Center" />
+                        <Image Grid.Column="2" Source="gira_chevron_blue.png" WidthRequest="18" HeightRequest="18" VerticalOptions="Center" />
                     </Grid>
                 </Border>
 
-                <Border Style="{StaticResource SoftCard}">
+                <Border Style="{StaticResource SoftCard}" Padding="12,10">
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnActividadesTapped" />
                     </Border.GestureRecognizers>
-                    <Grid ColumnDefinitions="44,*,Auto" ColumnSpacing="10">
-                        <Label Text="🧩" FontSize="22" VerticalOptions="Center" />
+                    <Grid ColumnDefinitions="32,*,20" ColumnSpacing="10">
+                        <Image Source="gira_activity.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" />
                         <VerticalStackLayout Grid.Column="1">
                             <Label Text="Actividades" FontAttributes="Bold" TextColor="{StaticResource ColorText}" />
-                            <Label Text="Actividades vinculadas a cada proyecto" Style="{StaticResource TinyMutedText}" />
+                            <Label Text="Actividades vinculadas a cada proyecto" Style="{StaticResource MutedText}" />
                         </VerticalStackLayout>
-                        <Label Grid.Column="2" Text="Administrar ›" TextColor="{StaticResource ColorPrimary}" FontSize="11" FontAttributes="Bold" VerticalOptions="Center" />
+                        <Image Grid.Column="2" Source="gira_chevron_blue.png" WidthRequest="18" HeightRequest="18" VerticalOptions="Center" />
                     </Grid>
                 </Border>
 
-                <Border Style="{StaticResource SoftCard}">
+                <Border Style="{StaticResource SoftCard}" Padding="12,10">
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnTiposResiduoTapped" />
                     </Border.GestureRecognizers>
-                    <Grid ColumnDefinitions="44,*,Auto" ColumnSpacing="10">
-                        <Label Text="♻️" FontSize="22" VerticalOptions="Center" />
+                    <Grid ColumnDefinitions="32,*,20" ColumnSpacing="10">
+                        <Image Source="gira_trash.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" />
                         <VerticalStackLayout Grid.Column="1">
                             <Label Text="Tipos de residuo" FontAttributes="Bold" TextColor="{StaticResource ColorText}" />
-                            <Label Text="Agrupación administrable del catálogo" Style="{StaticResource TinyMutedText}" />
+                            <Label Text="Agrupación administrable del catálogo" Style="{StaticResource MutedText}" />
                         </VerticalStackLayout>
-                        <Label Grid.Column="2" Text="Administrar ›" TextColor="{StaticResource ColorPrimary}" FontSize="11" FontAttributes="Bold" VerticalOptions="Center" />
+                        <Image Grid.Column="2" Source="gira_chevron_blue.png" WidthRequest="18" HeightRequest="18" VerticalOptions="Center" />
                     </Grid>
                 </Border>
 
-                <Border Style="{StaticResource SoftCard}">
+                <Border Style="{StaticResource SoftCard}" Padding="12,10">
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnResiduosTapped" />
                     </Border.GestureRecognizers>
-                    <Grid ColumnDefinitions="44,*,Auto" ColumnSpacing="10">
-                        <Label Text="🗂️" FontSize="22" VerticalOptions="Center" />
+                    <Grid ColumnDefinitions="32,*,20" ColumnSpacing="10">
+                        <Image Source="gira_clipboard.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" />
                         <VerticalStackLayout Grid.Column="1">
                             <Label Text="Catálogo de residuos" FontAttributes="Bold" TextColor="{StaticResource ColorText}" />
-                            <Label Text="Clasificación y unidad predeterminada" Style="{StaticResource TinyMutedText}" />
+                            <Label Text="Clasificación y unidad predeterminada" Style="{StaticResource MutedText}" />
                         </VerticalStackLayout>
-                        <Label Grid.Column="2" Text="Administrar ›" TextColor="{StaticResource ColorPrimary}" FontSize="11" FontAttributes="Bold" VerticalOptions="Center" />
+                        <Image Grid.Column="2" Source="gira_chevron_blue.png" WidthRequest="18" HeightRequest="18" VerticalOptions="Center" />
                     </Grid>
                 </Border>
 
-                <Border Style="{StaticResource SoftCard}">
+                <Border Style="{StaticResource SoftCard}" Padding="12,10">
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnEmpresasTapped" />
                     </Border.GestureRecognizers>
-                    <Grid ColumnDefinitions="44,*,Auto" ColumnSpacing="10">
-                        <Label Text="🚛" FontSize="22" VerticalOptions="Center" />
+                    <Grid ColumnDefinitions="32,*,20" ColumnSpacing="10">
+                        <Image Source="gira_truck.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" />
                         <VerticalStackLayout Grid.Column="1">
                             <Label Text="Empresas / EO-RS" FontAttributes="Bold" TextColor="{StaticResource ColorText}" />
-                            <Label Text="Empresas responsables, EO-RS y datos de autorización" Style="{StaticResource TinyMutedText}" />
+                            <Label Text="Empresas responsables, EO-RS y datos de autorización" Style="{StaticResource MutedText}" />
                         </VerticalStackLayout>
-                        <Label Grid.Column="2" Text="Administrar ›" TextColor="{StaticResource ColorPrimary}" FontSize="11" FontAttributes="Bold" VerticalOptions="Center" />
+                        <Image Grid.Column="2" Source="gira_chevron_blue.png" WidthRequest="18" HeightRequest="18" VerticalOptions="Center" />
                     </Grid>
                 </Border>
             </VerticalStackLayout>

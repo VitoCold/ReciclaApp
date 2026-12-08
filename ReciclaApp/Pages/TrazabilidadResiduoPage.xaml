@@ -68,22 +68,19 @@
                                                      HorizontalOptions="Center" />
                                         </VerticalStackLayout>
 
-                                        <Border Grid.Column="1" Style="{StaticResource SoftCard}" Margin="0,0,0,10">
+                                        <Border Grid.Column="1" Style="{StaticResource SoftCard}" Margin="0,0,0,8" Padding="12,10">
                                             <VerticalStackLayout Spacing="4">
                                                 <Grid ColumnDefinitions="*,Auto">
-                                                    <Label Text="{Binding Titulo}" FontSize="13"
+                                                    <Label Text="{Binding Titulo}" FontSize="15"
                                                            FontAttributes="Bold"
                                                            TextColor="{StaticResource ColorText}" />
                                                     <Label Grid.Column="1" Text="{Binding Estado}"
-                                                           FontSize="10"
+                                                           FontSize="12"
                                                            FontAttributes="Bold"
                                                            TextColor="{StaticResource ColorPrimary}" />
                                                 </Grid>
-                                                <Label Text="{Binding FechaTexto}" Style="{StaticResource TinyMutedText}" />
-                                                <Label Text="{Binding CantidadTexto}" FontSize="12"
-                                                       FontAttributes="Bold"
-                                                       TextColor="{StaticResource ColorPrimary}" />
-                                                <Label Text="{Binding Detalle}" FontSize="11"
+                                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6"><Label Text="{Binding FechaTexto}" Style="{StaticResource MutedText}" /><Label Text="{Binding CantidadTexto}" Grid.Column="1" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource ColorPrimary}" /></Grid>
+                                                <Label Text="{Binding Detalle}" FontSize="13"
                                                        TextColor="{StaticResource ColorMuted}" />
                                             </VerticalStackLayout>
                                         </Border>
