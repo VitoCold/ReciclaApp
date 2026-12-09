@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ui="clr-namespace:ReciclaApp.Controls"
              x:Class="ReciclaApp.Pages.PerfilPage"
              Style="{StaticResource BasePage}"
              Shell.NavBarIsVisible="False">
@@ -110,10 +111,7 @@
                         FontAttributes="Bold"
                         Clicked="OnLogoutClicked" />
 
-                <Label Text="Al cerrar sesión tendrás que ingresar nuevamente tus credenciales."
-                       Style="{StaticResource MutedText}"
-                       FontSize="11"
-                       HorizontalTextAlignment="Center" />
+                <ui:InfoHint Caption="Sobre cerrar sesión" Text="Al cerrar sesión tendrás que ingresar nuevamente tus credenciales." HorizontalOptions="Center" />
             </VerticalStackLayout>
         </ScrollView>
     </Grid>

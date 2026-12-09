@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ui="clr-namespace:ReciclaApp.Controls"
              x:Class="ReciclaApp.Pages.ReportesPage"
              Style="{StaticResource BasePage}"
              Shell.NavBarIsVisible="False">
@@ -34,8 +35,7 @@
                     <VerticalStackLayout Spacing="12">
                         <VerticalStackLayout Spacing="2">
                             <Label Text="Reporte mensual de residuos" Style="{StaticResource SectionTitle}" />
-                            <Label Text="El periodo se aplica sobre la fecha de generación de cada registro."
-                                   Style="{StaticResource MutedText}" />
+                            <ui:InfoHint Caption="Criterio del periodo" Text="El periodo se aplica sobre la fecha de generación de cada registro."  />
                         </VerticalStackLayout>
 
                         <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
@@ -166,8 +166,7 @@
                     <Border Style="{StaticResource SoftCard}">
                         <VerticalStackLayout Spacing="10">
                             <Label Text="Cumplimiento documental" Style="{StaticResource SectionTitle}" />
-                            <Label Text="Se consideran residuos con un retiro TOTAL vigente y sin operaciones posteriores."
-                                   Style="{StaticResource TinyMutedText}" />
+                            <ui:InfoHint Caption="Criterio de conciliación" Text="Se consideran residuos con un retiro TOTAL vigente y sin operaciones posteriores."  />
                             <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="8">
                                 <Border BackgroundColor="#F1F5F9" Stroke="Transparent" Padding="10">
                                     <VerticalStackLayout Spacing="1">

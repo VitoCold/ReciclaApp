@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ui="clr-namespace:ReciclaApp.Controls"
              x:Class="ReciclaApp.Pages.EditarAdministracionUsuarioPage"
              Style="{StaticResource BasePage}"
              Shell.NavBarIsVisible="False">
@@ -35,7 +36,7 @@
                             <VerticalStackLayout x:Name="PasswordSection" Spacing="4">
                                 <Label Text="Contraseña temporal" Style="{StaticResource TinyMutedText}" />
                                 <Entry x:Name="PasswordEntry" Placeholder="Mínimo 8 caracteres" IsPassword="True" FontSize="15" MinimumHeightRequest="48" />
-                                <Label Text="Se guardará como contraseña temporal para el acceso inicial." Style="{StaticResource TinyMutedText}" />
+                                <ui:InfoHint Caption="Sobre la contraseña" Text="Se guardará como contraseña temporal para el acceso inicial." />
                             </VerticalStackLayout>
                         </VerticalStackLayout>
                     </Border>

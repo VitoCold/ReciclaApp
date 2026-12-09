@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ui="clr-namespace:ReciclaApp.Controls"
              x:Class="ReciclaApp.Pages.EditarAdministracionEmpresaPage"
              Style="{StaticResource BasePage}"
              Shell.NavBarIsVisible="False">
@@ -27,15 +28,11 @@
                         <Grid ColumnDefinitions="*,Auto">
                             <VerticalStackLayout Spacing="2">
                                 <Label Text="Empresa Operadora de Residuos Sólidos (EO-RS)" TextColor="{StaticResource ColorText}" FontSize="13" />
-                                <Label Text="Actívalo si la empresa participa en retiros o disposición/valorización." Style="{StaticResource TinyMutedText}" />
+                                <ui:InfoHint Caption="Sobre la EO-RS" Text="Actívalo si la empresa participa en retiros o disposición/valorización." />
                             </VerticalStackLayout>
                             <Switch x:Name="EorsSwitch" Grid.Column="1" Toggled="OnEorsToggled" VerticalOptions="Center" />
                         </Grid>
-                        <Label x:Name="RolBloqueadoLabel"
-                               Text="El rol está bloqueado porque la empresa ya tiene uso operativo."
-                               FontSize="11"
-                               TextColor="{StaticResource ColorPrimary}"
-                               IsVisible="False" />
+                        <ui:InfoHint x:Name="RolBloqueadoLabel" Caption="Rol bloqueado" Text="El rol está bloqueado porque la empresa ya tiene uso operativo." IsVisible="False" />
                     </VerticalStackLayout>
                 </Border>
 
@@ -55,7 +52,7 @@
                         <Entry x:Name="AutorizacionEntry"
                                Placeholder="Número de autorización / registro"
                                MaxLength="120" FontSize="15" MinimumHeightRequest="48" />
-                        <Label Text="Se conserva como dato documental de la EO-RS. En este MVP no se valida contra registros externos." Style="{StaticResource TinyMutedText}" />
+                        <ui:InfoHint Caption="Validación documental" Text="Se conserva como dato documental de la EO-RS. En este MVP no se valida contra registros externos." />
                     </VerticalStackLayout>
                 </Border>
 

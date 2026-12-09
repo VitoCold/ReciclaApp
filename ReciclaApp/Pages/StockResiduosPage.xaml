@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ui="clr-namespace:ReciclaApp.Controls"
              x:Class="ReciclaApp.Pages.StockResiduosPage"
              Style="{StaticResource BasePage}"
              Shell.NavBarIsVisible="False">
@@ -26,10 +27,10 @@
         <Grid Grid.Row="1" Padding="18,18,18,24" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="12">
             <VerticalStackLayout Grid.Row="0" Spacing="10">
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
-                    <VerticalStackLayout Spacing="2">
-                        <Label Text="Inventario disponible" Style="{StaticResource PageTitle}" FontSize="22" />
-                        <Label Text="Trazabilidad desde generación hasta almacenamiento temporal y retiro" Style="{StaticResource MutedText}" />
-                    </VerticalStackLayout>
+                    <Grid ColumnDefinitions="*,48" ColumnSpacing="2">
+                    <Label Text="Inventario disponible" Style="{StaticResource PageTitle}" FontSize="22"  VerticalOptions="Center" />
+                    <ui:InfoHint Caption="Información" Text="Trazabilidad desde generación hasta almacenamiento temporal y retiro"  IconOnly="True" Grid.Column="1" HorizontalOptions="End" />
+                </Grid>
                     <Button x:Name="CrearRetiroButton"
                             Grid.Column="1"
                             Text="Registrar retiro"

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ui="clr-namespace:ReciclaApp.Controls"
              x:Class="ReciclaApp.Pages.AdministracionActividadesPage"
              Style="{StaticResource BasePage}"
              Shell.NavBarIsVisible="False">
@@ -15,10 +16,10 @@
 
         <Grid Grid.Row="1" Padding="18,18,18,24" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="12">
             <Grid ColumnDefinitions="*,Auto">
-                <VerticalStackLayout Spacing="2">
-                    <Label Text="Administrar actividades" Style="{StaticResource PageTitle}" FontSize="22" />
-                    <Label Text="Cada actividad pertenece a un proyecto y se utiliza en los Controles de Generación." Style="{StaticResource MutedText}" />
-                </VerticalStackLayout>
+                <Grid ColumnDefinitions="*,48" ColumnSpacing="2">
+                    <Label Text="Administrar actividades" Style="{StaticResource PageTitle}" FontSize="22"  VerticalOptions="Center" />
+                    <ui:InfoHint Caption="Sobre actividades" Text="Cada actividad pertenece a un proyecto y se utiliza en los Controles de Generación."  IconOnly="True" Grid.Column="1" HorizontalOptions="End" />
+                </Grid>
                 <Button Grid.Column="1" Text="+ Nueva" Style="{StaticResource SmallPrimaryButton}" Clicked="OnNuevaClicked" VerticalOptions="Center" />
             </Grid>
 

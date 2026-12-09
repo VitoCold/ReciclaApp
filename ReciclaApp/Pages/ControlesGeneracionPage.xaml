@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ui="clr-namespace:ReciclaApp.Controls"
              x:Class="ReciclaApp.Pages.ControlesGeneracionPage"
              Style="{StaticResource BasePage}" Shell.NavBarIsVisible="False">
     <Grid RowDefinitions="Auto,*">
@@ -26,8 +27,11 @@
         <Grid Grid.Row="1" Padding="18,18,18,18" RowDefinitions="Auto,Auto,Auto,Auto,Auto,*" RowSpacing="12">
             <VerticalStackLayout Spacing="4">
                 <Label Text="Controles de generación" Style="{StaticResource PageTitle}" HorizontalTextAlignment="Center" />
-                <Label x:Name="TituloLabel" Text="Mis controles" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource ColorPrimary}" HorizontalTextAlignment="Center" />
-                <Label x:Name="SubtituloLabel" Text="Ámbitos autorizados para registrar residuos" Style="{StaticResource MutedText}" HorizontalTextAlignment="Center" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                    <Label x:Name="TituloLabel" Text="Mis controles" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource ColorPrimary}" HorizontalTextAlignment="Start" VerticalOptions="Center" />
+                    <ui:InfoHint x:Name="SubtituloLabel" Caption="Información" Text="Ámbitos autorizados para registrar residuos" Grid.Column="1" HorizontalOptions="End" />
+                </Grid>
+                
             </VerticalStackLayout>
             <Button x:Name="NuevoControlButton" Grid.Row="1" Text="Nuevo control de generación" ImageSource="gira_plus_white.png"
                     Style="{StaticResource PrimaryButton}" IsVisible="False" Clicked="OnNuevoControlClicked" />

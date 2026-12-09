@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ui="clr-namespace:ReciclaApp.Controls"
              x:Class="ReciclaApp.Pages.NuevaDisposicionFinalPage"
              Style="{StaticResource BasePage}"
              Shell.NavBarIsVisible="False">
@@ -71,7 +72,7 @@
                 </Border>
 
                 <Border BackgroundColor="{StaticResource ColorBlueSoft}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="12,10">
-                    <Label Text="Después de guardar podrás adjuntar el certificado, manifiesto, constancia u otra evidencia desde el detalle del retiro." FontSize="13" TextColor="{StaticResource ColorPrimary}" />
+                    <ui:InfoHint Caption="Cómo adjuntar documentos" Text="Después de guardar podrás adjuntar el certificado, manifiesto, constancia u otra evidencia desde el detalle del retiro."  />
                 </Border>
 
                 <Button x:Name="GuardarButton"

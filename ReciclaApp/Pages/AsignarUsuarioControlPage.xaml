@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ui="clr-namespace:ReciclaApp.Controls"
              x:Class="ReciclaApp.Pages.AsignarUsuarioControlPage"
              Style="{StaticResource BasePage}"
              Shell.NavBarIsVisible="False">
@@ -20,7 +21,7 @@
             <VerticalStackLayout Padding="18,18,18,30" Spacing="14">
                 <VerticalStackLayout Spacing="3">
                     <Label Text="Equipo del control" Style="{StaticResource PageTitle}" FontSize="22"  HorizontalTextAlignment="Center" />
-                    <Label Text="Agrega registradores o un responsable sustituto con una vigencia definida." Style="{StaticResource MutedText}" />
+                    <ui:InfoHint Caption="Sobre la asignación" Text="Agrega registradores o un responsable sustituto con una vigencia definida." HorizontalOptions="Center" />
                 </VerticalStackLayout>
 
                 <Border x:Name="ErrorBorder" IsVisible="False" BackgroundColor="{StaticResource ColorDangerSoft}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="12,9">
@@ -33,7 +34,7 @@
                     <Label Text="Rol dentro del control" Style="{StaticResource FieldLabel}" />
                     <Border Style="{StaticResource FormInput}">
                         <Picker x:Name="RolPicker" Title="Selecciona un rol" SelectedIndexChanged="OnRolChanged" FontSize="15" MinimumHeightRequest="48" >
-                            <Picker.Items FontSize="15" MinimumHeightRequest="48" >
+                            <Picker.Items>
                                 <x:String>REGISTRADOR</x:String>
                                 <x:String>RESPONSABLE</x:String>
                             </Picker.Items>
@@ -73,7 +74,7 @@
                 <Grid x:Name="PrincipalRow" IsVisible="False" ColumnDefinitions="*,Auto">
                     <VerticalStackLayout Spacing="2">
                         <Label Text="Responsable principal" Style="{StaticResource FieldLabel}" />
-                        <Label Text="Si se activa, reemplaza la marca de principal del responsable actual." Style="{StaticResource MutedText}" />
+                        <ui:InfoHint Caption="Sobre responsable principal" Text="Si se activa, reemplaza la marca de principal del responsable actual."  />
                     </VerticalStackLayout>
                     <Switch x:Name="PrincipalSwitch" Grid.Column="1" VerticalOptions="Center" />
                 </Grid>

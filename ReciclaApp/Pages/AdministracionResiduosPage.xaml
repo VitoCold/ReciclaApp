@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ui="clr-namespace:ReciclaApp.Controls"
              x:Class="ReciclaApp.Pages.AdministracionResiduosPage"
              Style="{StaticResource BasePage}"
              Shell.NavBarIsVisible="False">
@@ -15,10 +16,10 @@
 
         <Grid Grid.Row="1" Padding="18,18,18,24" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="12">
             <Grid ColumnDefinitions="*,Auto">
-                <VerticalStackLayout Spacing="2">
-                    <Label Text="Administrar residuos" Style="{StaticResource PageTitle}" FontSize="22" />
-                    <Label Text="Tipo, clasificación y unidad predeterminada para los registros." Style="{StaticResource MutedText}" />
-                </VerticalStackLayout>
+                <Grid ColumnDefinitions="*,48" ColumnSpacing="2">
+                    <Label Text="Administrar residuos" Style="{StaticResource PageTitle}" FontSize="22"  VerticalOptions="Center" />
+                    <ui:InfoHint Caption="Sobre el catálogo" Text="Tipo, clasificación y unidad predeterminada para los registros."  IconOnly="True" Grid.Column="1" HorizontalOptions="End" />
+                </Grid>
                 <Button Grid.Column="1" Text="+ Nuevo" Style="{StaticResource SmallPrimaryButton}" Clicked="OnNuevoClicked" VerticalOptions="Center" />
             </Grid>
             <Border Grid.Row="1" Style="{StaticResource SoftCard}" Padding="10,4">

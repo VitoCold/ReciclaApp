@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ui="clr-namespace:ReciclaApp.Controls"
              x:Class="ReciclaApp.Pages.TrazabilidadResiduoPage"
              Style="{StaticResource BasePage}"
              Shell.NavBarIsVisible="False">
@@ -47,8 +48,7 @@
 
                     <VerticalStackLayout Spacing="8">
                         <Label Text="Línea de tiempo" Style="{StaticResource SectionTitle}" />
-                        <Label Text="Historia operativa y documental del residuo, sin perder los eventos cerrados."
-                               Style="{StaticResource TinyMutedText}" />
+                        <ui:InfoHint Caption="Sobre trazabilidad" Text="Historia operativa y documental del residuo, sin perder los eventos cerrados."  />
 
                         <VerticalStackLayout BindableLayout.ItemsSource="{Binding Eventos}" Spacing="0">
                             <BindableLayout.ItemTemplate>

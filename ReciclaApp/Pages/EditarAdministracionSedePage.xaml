@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ui="clr-namespace:ReciclaApp.Controls"
              x:Class="ReciclaApp.Pages.EditarAdministracionSedePage"
              Style="{StaticResource BasePage}"
              Shell.NavBarIsVisible="False">
@@ -32,7 +33,7 @@
                     <Border Style="{StaticResource FormCard}">
                         <VerticalStackLayout Spacing="10">
                             <Label Text="Datos de la sede" Style="{StaticResource SectionTitle}" />
-                            <Label Text="El código identifica la sede en catálogos y reportes." Style="{StaticResource TinyMutedText}" />
+                            <ui:InfoHint Caption="Sobre el código" Text="El código identifica la sede en catálogos y reportes." />
                             <Entry x:Name="CodigoEntry" Placeholder="Código, por ejemplo PISCO" MaxLength="30" FontSize="15" MinimumHeightRequest="48" />
                             <Entry x:Name="NombreEntry" Placeholder="Nombre de la sede" MaxLength="100" FontSize="15" MinimumHeightRequest="48" />
                         </VerticalStackLayout>

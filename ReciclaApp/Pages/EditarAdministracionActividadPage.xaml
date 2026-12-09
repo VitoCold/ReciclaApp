@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ui="clr-namespace:ReciclaApp.Controls"
              x:Class="ReciclaApp.Pages.EditarAdministracionActividadPage"
              Style="{StaticResource BasePage}"
              Shell.NavBarIsVisible="False">
@@ -29,9 +30,7 @@
                             <Picker x:Name="ProyectoPicker"
                                     Title="Selecciona un proyecto"
                                     ItemDisplayBinding="{Binding Nombre}" FontSize="15" MinimumHeightRequest="48" />
-                            <Label x:Name="ProyectoBloqueadoLabel"
-                                   Text="El proyecto queda bloqueado porque la actividad ya tiene historial operativo."
-                                   FontSize="11" TextColor="{StaticResource ColorPrimary}" IsVisible="False" />
+                            <ui:InfoHint x:Name="ProyectoBloqueadoLabel" Caption="Proyecto bloqueado" Text="El proyecto queda bloqueado porque la actividad ya tiene historial operativo." IsVisible="False" />
                         </VerticalStackLayout>
                     </Border>
 

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ui="clr-namespace:ReciclaApp.Controls"
              x:Class="ReciclaApp.Pages.AdministracionEmpresasPage"
              Style="{StaticResource BasePage}"
              Shell.NavBarIsVisible="False">
@@ -15,10 +16,10 @@
 
         <Grid Grid.Row="1" Padding="18,18,18,24" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="12">
             <Grid ColumnDefinitions="*,Auto">
-                <VerticalStackLayout Spacing="2">
-                    <Label Text="Administrar empresas" Style="{StaticResource PageTitle}" FontSize="22" />
-                    <Label Text="Empresas responsables y empresas operadoras de residuos sólidos." Style="{StaticResource MutedText}" />
-                </VerticalStackLayout>
+                <Grid ColumnDefinitions="*,48" ColumnSpacing="2">
+                    <Label Text="Administrar empresas" Style="{StaticResource PageTitle}" FontSize="22"  VerticalOptions="Center" />
+                    <ui:InfoHint Caption="Información" Text="Empresas responsables y empresas operadoras de residuos sólidos."  IconOnly="True" Grid.Column="1" HorizontalOptions="End" />
+                </Grid>
                 <Button Grid.Column="1" Text="+ Nueva" Style="{StaticResource SmallPrimaryButton}" Clicked="OnNuevaClicked" VerticalOptions="Center" />
             </Grid>
 

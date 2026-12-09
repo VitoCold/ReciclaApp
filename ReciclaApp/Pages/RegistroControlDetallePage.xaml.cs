@@ -100,8 +100,11 @@ public partial class RegistroControlDetallePage : ContentPage
                 : _registro.Observacion;
 
             AplicarColorEstado(_registro.EstadoCodigo);
-            SoloLecturaLabel.IsVisible = !esAutor || !controlActivo;
-            if (esAutor && !controlActivo)
+            // El indicador explica la restricción ya aplicada por _puedeEditar.
+            SoloLecturaLabel.IsVisible = !_puedeEditar;
+            if (!enProceso)
+                SoloLecturaLabel.Text = "El registro ya no está en proceso y está disponible solo para consulta.";
+            else if (!controlActivo)
                 SoloLecturaLabel.Text = "El control no está activo. El registro queda disponible solo para consulta.";
             else if (!esAutor)
                 SoloLecturaLabel.Text = "Puedes consultar este registro, pero solo quien lo creó puede modificarlo o finalizarlo.";

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ui="clr-namespace:ReciclaApp.Controls"
              x:Class="ReciclaApp.Pages.NuevoControlGeneracionPage"
              Style="{StaticResource BasePage}"
              Shell.NavBarIsVisible="False">
@@ -20,7 +21,7 @@
             <VerticalStackLayout Padding="18,18,18,30" Spacing="14">
                 <VerticalStackLayout Spacing="3">
                     <Label x:Name="PageTitleLabel" Text="Control de generación" Style="{StaticResource PageTitle}" FontSize="24" HorizontalTextAlignment="Center" />
-                    <Label x:Name="PageHintLabel" Text="Prepara la información y el equipo. El control quedará en borrador hasta que decidas enviarlo a revisión." Style="{StaticResource MutedText}" HorizontalTextAlignment="Center" />
+                    <ui:InfoHint x:Name="PageHintLabel" Caption="Sobre el control" Text="Prepara la información y el equipo. El control quedará en borrador hasta que decidas enviarlo a revisión." HorizontalOptions="Center" />
                 </VerticalStackLayout>
 
                 <Border x:Name="ErrorBorder" IsVisible="False" BackgroundColor="{StaticResource ColorDangerSoft}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="12,9">

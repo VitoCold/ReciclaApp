@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ui="clr-namespace:ReciclaApp.Controls"
              x:Class="ReciclaApp.Pages.RetirosPage"
              Style="{StaticResource BasePage}"
              Shell.NavBarIsVisible="False">
@@ -25,10 +26,10 @@
 
         <Grid Grid.Row="1" Padding="18,18,18,24" RowDefinitions="Auto,Auto,*" RowSpacing="12">
             <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="12">
-                <VerticalStackLayout Spacing="2">
-                    <Label Text="Retiros de residuos" Style="{StaticResource PageTitle}" FontSize="22" />
-                    <Label Text="Retiros efectivamente ejecutados desde el almacenamiento temporal" Style="{StaticResource MutedText}" />
-                </VerticalStackLayout>
+                <Grid ColumnDefinitions="*,48" ColumnSpacing="2">
+                    <Label Text="Retiros de residuos" Style="{StaticResource PageTitle}" FontSize="22"  VerticalOptions="Center" />
+                    <ui:InfoHint Caption="Información" Text="Retiros efectivamente ejecutados desde el almacenamiento temporal"  IconOnly="True" Grid.Column="1" HorizontalOptions="End" />
+                </Grid>
                 <Button x:Name="NuevoRetiroButton"
                         Grid.Column="1"
                         Text="＋ Nuevo"

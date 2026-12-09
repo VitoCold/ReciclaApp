@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ui="clr-namespace:ReciclaApp.Controls"
              x:Class="ReciclaApp.Pages.EditarAdministracionResiduoPage"
              Style="{StaticResource BasePage}"
              Shell.NavBarIsVisible="False">
@@ -26,7 +27,7 @@
                         <Picker x:Name="TipoPicker" ItemDisplayBinding="{Binding Nombre}" Title="Selecciona un tipo" FontSize="15" MinimumHeightRequest="48" />
                         <Label Text="Clasificación" Style="{StaticResource TinyMutedText}" />
                         <Picker x:Name="ClasificacionPicker" ItemDisplayBinding="{Binding Nombre}" Title="Selecciona una clasificación" FontSize="15" MinimumHeightRequest="48" />
-                        <Label x:Name="BloqueoLabel" Text="Tipo y clasificación están bloqueados porque este residuo ya tiene historial operativo." FontSize="11" TextColor="{StaticResource ColorPrimary}" IsVisible="False" />
+                        <ui:InfoHint x:Name="BloqueoLabel" Caption="Campos bloqueados" Text="Tipo y clasificación están bloqueados porque este residuo ya tiene historial operativo." IsVisible="False" />
                     </VerticalStackLayout>
                 </Border>
 
@@ -43,7 +44,7 @@
                     <VerticalStackLayout Spacing="10">
                         <Label Text="Unidad predeterminada" Style="{StaticResource SectionTitle}" />
                         <Picker x:Name="UnidadPicker" ItemDisplayBinding="{Binding Nombre}" Title="Selecciona una unidad" FontSize="15" MinimumHeightRequest="48" />
-                        <Label Text="La unidad predeterminada puede cambiarse sin alterar los registros históricos." Style="{StaticResource TinyMutedText}" />
+                        <ui:InfoHint Caption="Sobre la unidad" Text="La unidad predeterminada puede cambiarse sin alterar los registros históricos." />
                     </VerticalStackLayout>
                 </Border>
 

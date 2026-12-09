@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ui="clr-namespace:ReciclaApp.Controls"
              x:Class="ReciclaApp.Pages.RegistroControlDetallePage"
              Style="{StaticResource BasePage}"
              Shell.NavBarIsVisible="False">
@@ -53,13 +54,13 @@
 
                     <Border Style="{StaticResource SoftCard}">
                         <VerticalStackLayout Spacing="7">
-                            <Label Text="Resumen" Style="{StaticResource SectionTitle}" />
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <Label Text="Resumen" Style="{StaticResource SectionTitle}" VerticalOptions="Center" />
+                                <ui:InfoHint x:Name="SoloLecturaLabel" Caption="Solo lectura" Text="Puedes consultar este registro, pero solo quien lo creó puede modificarlo o finalizarlo." IsVisible="False" Grid.Column="1" HorizontalOptions="End" />
+                            </Grid>
                             <Label x:Name="CantidadLabel" Text="0 residuos" Style="{StaticResource BodyText}" />
                             <Label x:Name="ObservacionLabel" Text="Sin observaciones" Style="{StaticResource MutedText}" />
-                            <Label x:Name="SoloLecturaLabel"
-                                   Text="Puedes consultar este registro, pero solo quien lo creó puede modificarlo o finalizarlo."
-                                   Style="{StaticResource MutedText}"
-                                   IsVisible="False" />
+                            
                         </VerticalStackLayout>
                     </Border>
 
@@ -192,9 +193,7 @@
                                 Text="Finalizar registro"
                                 Style="{StaticResource PrimaryButton}"
                                 Clicked="OnFinalizarClicked" />
-                        <Label Text="Al finalizar, el registro queda bloqueado y pasa a formar parte del stock generado del control."
-                               Style="{StaticResource TinyMutedText}"
-                               HorizontalTextAlignment="Center" />
+                        <ui:InfoHint Caption="¿Qué sucede al finalizar?" Text="Al finalizar, el registro queda bloqueado y pasa a formar parte del stock generado del control." HorizontalOptions="Center" />
                     </VerticalStackLayout>
                 </VerticalStackLayout>
             </VerticalStackLayout>

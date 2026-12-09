@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ui="clr-namespace:ReciclaApp.Controls"
              x:Class="ReciclaApp.Pages.NuevoRetiroPage"
              Style="{StaticResource BasePage}"
              Shell.NavBarIsVisible="False">
@@ -20,7 +21,7 @@
             <VerticalStackLayout Padding="18,18,18,34" Spacing="14">
                 <VerticalStackLayout Spacing="2">
                     <Label Text="Retiro realizado" Style="{StaticResource PageTitle}" FontSize="22"  HorizontalTextAlignment="Center" />
-                    <Label Text="Registra la salida efectiva de residuos desde el almacén temporal hacia la EO-RS." Style="{StaticResource MutedText}" />
+                    <ui:InfoHint Caption="Sobre el retiro" Text="Registra la salida efectiva de residuos desde el almacén temporal hacia la EO-RS." HorizontalOptions="Center" />
                 </VerticalStackLayout>
 
                 <Border x:Name="ErrorBorder" IsVisible="False" BackgroundColor="{StaticResource ColorDangerSoft}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="12,9">
