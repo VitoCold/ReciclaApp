@@ -54,7 +54,7 @@ public partial class PerfilPage : ContentPage
     {
         var confirm = await DisplayAlert(
             "Cerrar sesión",
-            "¿Deseas cerrar tu sesión en ReciclaApp?",
+            "¿Deseas cerrar tu sesión en GIRA?",
             "Cerrar sesión",
             "Cancelar");
 
