@@ -203,26 +203,8 @@ public partial class RegistroControlDetallePage : ContentPage
 
     private static ImageSource? CrearFuenteRemota(string? url, Uri? baseAddress)
     {
-        if (string.IsNullOrWhiteSpace(url))
-            return null;
-
-        if (Uri.TryCreate(url, UriKind.Absolute, out var absoluta) &&
-            (absoluta.Scheme == Uri.UriSchemeHttp || absoluta.Scheme == Uri.UriSchemeHttps))
-            return ImageSource.FromUri(absoluta);
-
-        if (baseAddress is null)
-            return null;
-
-        // El servidor guarda /uploads/... relativo a la aplicación, no al host.
-        var relativa = url.StartsWith("/uploads/", StringComparison.OrdinalIgnoreCase)
-            ? url.TrimStart('/')
-            : url;
-        var baseAplicacion = new Uri(baseAddress.AbsoluteUri.TrimEnd('/') + "/");
-        if (!Uri.TryCreate(baseAplicacion, relativa, out var destino) ||
-            (destino.Scheme != Uri.UriSchemeHttp && destino.Scheme != Uri.UriSchemeHttps))
-            return null;
-
-        return ImageSource.FromUri(destino);
+        var destino = EvidenceUrl.Resolve(url, baseAddress);
+        return destino is null ? null : ImageSource.FromUri(destino);
     }
 
     private bool _visorAbierto;

@@ -17,15 +17,11 @@ namespace ReciclaApp
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
-#if ANDROID
-            var apiBaseUrl = "http://10.0.2.2:5298/";
-#else
-            var apiBaseUrl = "http://localhost:5298/";
-#endif
-
+            var apiSettings = GiraApiSettings.Load();
+            builder.Services.AddSingleton(apiSettings);
             builder.Services.AddSingleton(new HttpClient
             {
-                BaseAddress = new Uri(apiBaseUrl),
+                BaseAddress = apiSettings.BaseAddress,
                 Timeout = TimeSpan.FromSeconds(30)
             });
             builder.Services.AddSingleton<IReciclaApiClient, ReciclaApiClient>();

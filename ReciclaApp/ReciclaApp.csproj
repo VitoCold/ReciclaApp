@@ -24,6 +24,25 @@
 		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
 	</PropertyGroup>
 
+	<!-- Configuración de conexión por compilación. No hay URL PRD implícita. -->
+	<PropertyGroup>
+		<GiraEnvironment Condition="'$(GiraEnvironment)' == '' And '$(Configuration)' == 'Debug'">DEV</GiraEnvironment>
+		<GiraEnvironment Condition="'$(GiraEnvironment)' == ''">PRD</GiraEnvironment>
+		<GiraApiBaseUrl Condition="'$(GiraApiBaseUrl)' == '' And '$(GiraEnvironment)' == 'E2E'">https://cersys.contugas.com.pe:8444/GiraApi/</GiraApiBaseUrl>
+		<GiraApiBaseUrl Condition="'$(GiraApiBaseUrl)' == '' And '$(GiraEnvironment)' == 'PRD'">$(GIRA_PRD_API_URL)</GiraApiBaseUrl>
+		<GiraApiBaseUrl Condition="'$(GiraApiBaseUrl)' == '' And '$(GiraEnvironment)' == 'DEV' And $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">http://10.0.2.2:5298/</GiraApiBaseUrl>
+		<GiraApiBaseUrl Condition="'$(GiraApiBaseUrl)' == '' And '$(GiraEnvironment)' == 'DEV'">http://localhost:5298/</GiraApiBaseUrl>
+	</PropertyGroup>
+	<ItemGroup>
+		<AssemblyMetadata Include="GiraEnvironment" Value="$(GiraEnvironment)" />
+		<AssemblyMetadata Include="GiraApiBaseUrl" Value="$(GiraApiBaseUrl)" />
+	</ItemGroup>
+	<Target Name="ValidateGiraEnvironment" BeforeTargets="PrepareForBuild" Condition="'$(DesignTimeBuild)' != 'true' And '$(TargetFramework)' != ''">
+		<Error Condition="'$(GiraEnvironment)' != 'DEV' And '$(GiraEnvironment)' != 'E2E' And '$(GiraEnvironment)' != 'PRD'" Text="GiraEnvironment debe ser DEV, E2E o PRD." />
+		<Error Condition="'$(GiraApiBaseUrl)' == ''" Text="Configura GiraApiBaseUrl o GIRA_PRD_API_URL con la URL base de producción antes de compilar PRD." />
+		<Error Condition="'$(GiraEnvironment)' != 'DEV' And !$([System.String]::Copy('$(GiraApiBaseUrl)').StartsWith('https://'))" Text="E2E y PRD requieren HTTPS." />
+	</Target>
+
 	<ItemGroup>
 		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#0753B7" />
 		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#0753B7" BaseSize="128,128" />

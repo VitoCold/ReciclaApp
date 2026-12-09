@@ -17,9 +17,10 @@ public interface IAuthSessionService
 
 public sealed class AuthSessionService(
     IReciclaApiClient apiClient,
-    ILogger<AuthSessionService> logger) : IAuthSessionService
+    ILogger<AuthSessionService> logger,
+    GiraApiSettings settings) : IAuthSessionService
 {
-    private const string SessionTokenKey = "recicla_access_token";
+    private string SessionTokenKey => settings.SessionTokenKey;
 
     public UsuarioDto? CurrentUser { get; private set; }
     public bool IsAuthenticated => CurrentUser is not null;
@@ -84,6 +85,7 @@ public sealed class AuthSessionService(
         {
             SecureStorage.Default.Remove(SessionTokenKey);
             SecureStorage.Default.Remove("recicla_usuario");
+            SecureStorage.Default.Remove("recicla_access_token");
         }
         catch (Exception ex)
         {

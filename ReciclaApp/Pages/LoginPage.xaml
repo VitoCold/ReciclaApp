@@ -76,6 +76,7 @@
                     <Image Source="gira_shield_green.png" WidthRequest="18" HeightRequest="18" VerticalOptions="Center" />
                     <Label Text="Acceso seguro" FontSize="13" TextColor="{StaticResource TextSecondary}" VerticalOptions="Center" />
                 </HorizontalStackLayout>
+                <Label x:Name="AmbienteLabel" IsVisible="False" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource ColorWarning}" HorizontalTextAlignment="Center" />
             </VerticalStackLayout>
         </Grid>
     </ScrollView>
