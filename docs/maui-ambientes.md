@@ -9,7 +9,7 @@
 No se modifica ni vuelve a publicar la API. No se incluye un token, contraseña ni clave de firma en Git. Se conserva ApplicationId para actualizar el APK con la misma firma y se separan las sesiones por ambiente y URL: el usuario deberá autenticarse de nuevo.
 
 ## Archivado E2E en Visual Studio
-Seleccionar Release y Android, compilar y usar Archivar. E2E es el ambiente por defecto de Release durante este sprint; no requiere configurar la URL PRD. El login debe identificar Ambiente E2E. PRD se selecciona exclusivamente de forma explícita.
+Seleccionar Release y Android, compilar y usar Archivar. E2E es el ambiente por defecto de Release durante este sprint; no requiere configurar la URL PRD. El login muestra la versión instalada de la aplicación mediante AppInfo.Current.VersionString, sin identificar visualmente el ambiente. PRD se selecciona exclusivamente de forma explícita.
 
 ## Compilación (PowerShell, desde la raíz)
 

@@ -10,9 +10,7 @@ public partial class LoginPage : ContentPage
     public LoginPage()
     {
         InitializeComponent();
-        var settings = AppServices.Services.GetRequiredService<GiraApiSettings>();
-        AmbienteLabel.Text = $"Ambiente {settings.EnvironmentName}";
-        AmbienteLabel.IsVisible = settings.EnvironmentName != "PRD";
+        VersionLabel.Text = $"Versión {Microsoft.Maui.ApplicationModel.AppInfo.Current.VersionString}";
     }
 
     // El contenedor XAML define el borde; Android no debe dibujar otro subrayado.
