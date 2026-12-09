@@ -27,7 +27,7 @@
 	<!-- Configuración de conexión por compilación. No hay URL PRD implícita. -->
 	<PropertyGroup>
 		<GiraEnvironment Condition="'$(GiraEnvironment)' == '' And '$(Configuration)' == 'Debug'">DEV</GiraEnvironment>
-		<GiraEnvironment Condition="'$(GiraEnvironment)' == ''">PRD</GiraEnvironment>
+		<GiraEnvironment Condition="'$(GiraEnvironment)' == ''">E2E</GiraEnvironment>
 		<GiraApiBaseUrl Condition="'$(GiraApiBaseUrl)' == '' And '$(GiraEnvironment)' == 'E2E'">https://cersys.contugas.com.pe:8444/GiraApi/</GiraApiBaseUrl>
 		<GiraApiBaseUrl Condition="'$(GiraApiBaseUrl)' == '' And '$(GiraEnvironment)' == 'PRD'">$(GIRA_PRD_API_URL)</GiraApiBaseUrl>
 		<GiraApiBaseUrl Condition="'$(GiraApiBaseUrl)' == '' And '$(GiraEnvironment)' == 'DEV' And $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">http://10.0.2.2:5298/</GiraApiBaseUrl>

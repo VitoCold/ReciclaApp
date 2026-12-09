@@ -3,10 +3,13 @@
 | Ambiente | URL | Selección |
 |---|---|---|
 | DEV | http://10.0.2.2:5298/ (Android), http://localhost:5298/ (otros) | Debug por defecto |
-| E2E | https://cersys.contugas.com.pe:8444/GiraApi/ | GiraEnvironment=E2E |
-| PRD | URL HTTPS real por confirmar | Release por defecto; GIRA_PRD_API_URL o GiraApiBaseUrl obligatorio |
+| E2E | https://cersys.contugas.com.pe:8444/GiraApi/ | Release por defecto; GiraEnvironment=E2E |
+| PRD | URL HTTPS real por confirmar | Selección explícita GiraEnvironment=PRD; GIRA_PRD_API_URL o GiraApiBaseUrl obligatorio |
 
 No se modifica ni vuelve a publicar la API. No se incluye un token, contraseña ni clave de firma en Git. Se conserva ApplicationId para actualizar el APK con la misma firma y se separan las sesiones por ambiente y URL: el usuario deberá autenticarse de nuevo.
+
+## Archivado E2E en Visual Studio
+Seleccionar Release y Android, compilar y usar Archivar. E2E es el ambiente por defecto de Release durante este sprint; no requiere configurar la URL PRD. El login debe identificar Ambiente E2E. PRD se selecciona exclusivamente de forma explícita.
 
 ## Compilación (PowerShell, desde la raíz)
 
@@ -21,4 +24,4 @@ Sustituye el ejemplo por la dirección PRD confirmada. El valor debe ser la base
 ## Antes de distribuir
 Verificar que la URL y el certificado son válidos, login con cuenta PRD autorizada, permisos, fotos de registros (incluidas las rutas /uploads/ con prefijo IIS), GPS, cierre de sesión y flujo integral. La configuración no verifica conectividad por sí sola. No se ha ejecutado compilación Android desde este entorno.
 
-Si la URL utilizada en E2E se reutiliza después como PRD, solo se debe indicar explícitamente tras confirmar el cambio de ambiente en el servidor. No existe una selección automática de esa URL en Release.
+Si la URL utilizada en E2E se reutiliza después como PRD, solo se debe indicar explícitamente tras confirmar el cambio de ambiente en el servidor. Release selecciona E2E por defecto. Una compilación PRD nunca hereda automáticamente la dirección E2E.
