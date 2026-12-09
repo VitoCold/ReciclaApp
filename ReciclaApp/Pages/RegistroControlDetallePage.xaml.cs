@@ -84,7 +84,6 @@ public partial class RegistroControlDetallePage : ContentPage
 
             var usuario = session.CurrentUser;
             var esAutor = usuario is not null && _registro.RegistradoPorUsuarioId == usuario.UsuarioId;
-            var esAmbiental = usuario?.Roles.Contains("AMBIENTAL") == true;
             var enProceso = EsEnProceso(_registro.EstadoCodigo);
             var controlActivo = control.EstadoCodigo == "ACTIVO";
             _puedeEditar = esAutor && enProceso && controlActivo;
@@ -113,7 +112,6 @@ public partial class RegistroControlDetallePage : ContentPage
                     catalogos,
                     evidencias.FirstOrDefault(e => e.RegistroResiduoId == x.RegistroResiduoId),
                     _puedeEditar,
-                    esAmbiental,
                     baseAddress))
                 .ToArray();
             var evidenciaCompleta = residuos.Length > 0 && residuos.All(x => x.EvidenciaCompleta);
@@ -152,7 +150,6 @@ public partial class RegistroControlDetallePage : ContentPage
         CatalogosInicialDto catalogos,
         RegistroResiduoEvidenciaDto? evidencia,
         bool puedeEditar,
-        bool mostrarMiniaturas,
         Uri? baseAddress)
     {
         var catalogo = catalogos.Residuos.FirstOrDefault(x => x.ResiduoId == residuo.ResiduoId);
@@ -178,13 +175,12 @@ public partial class RegistroControlDetallePage : ContentPage
             _ => $"📷 {cantidadFotos} fotos"
         };
 
-        var miniaturas = mostrarMiniaturas
-            ? residuo.Fotos
-                .Select(x => CrearFuenteRemota(x.UrlNube, baseAddress))
-                .Where(x => x is not null)
-                .Select(x => new FotoMiniaturaVisual(x!))
-                .ToArray()
-            : Array.Empty<FotoMiniaturaVisual>();
+        // La API ya autorizó la consulta del registro. Ver no implica poder editar.
+        var miniaturas = residuo.Fotos
+            .Select(x => CrearFuenteRemota(x.UrlNube, baseAddress))
+            .Where(x => x is not null)
+            .Select(x => new FotoMiniaturaVisual(x!))
+            .ToArray();
 
         return new ResiduoControlVisual(
             residuo.RegistroResiduoId,
@@ -197,7 +193,8 @@ public partial class RegistroControlDetallePage : ContentPage
             evidenciaCompleta ? "Evidencia completa" : "Evidencia pendiente",
             evidenciaCompleta,
             puedeEditar,
-            mostrarMiniaturas && miniaturas.Length > 0,
+            miniaturas.Length > 0,
+            cantidadFotos > 0 && miniaturas.Length == 0,
             miniaturas);
     }
 
@@ -213,7 +210,61 @@ public partial class RegistroControlDetallePage : ContentPage
         if (baseAddress is null)
             return null;
 
-        return ImageSource.FromUri(new Uri(baseAddress, url));
+        // El servidor guarda /uploads/... relativo a la aplicación, no al host.
+        var relativa = url.StartsWith("/uploads/", StringComparison.OrdinalIgnoreCase)
+            ? url.TrimStart('/')
+            : url;
+        var baseAplicacion = new Uri(baseAddress.AbsoluteUri.TrimEnd('/') + "/");
+        if (!Uri.TryCreate(baseAplicacion, relativa, out var destino) ||
+            (destino.Scheme != Uri.UriSchemeHttp && destino.Scheme != Uri.UriSchemeHttps))
+            return null;
+
+        return ImageSource.FromUri(destino);
+    }
+
+    private bool _visorAbierto;
+
+    private async void OnFotoTapped(object sender, TappedEventArgs e)
+    {
+        if (_visorAbierto || e.Parameter is not FotoMiniaturaVisual foto)
+            return;
+
+        _visorAbierto = true;
+        var cerrar = new Button
+        {
+            Text = "Cerrar",
+            TextColor = Colors.White,
+            BackgroundColor = Colors.Transparent,
+            MinimumHeightRequest = 48
+        };
+        var imagen = new Image { Source = foto.Fuente, Aspect = Aspect.AspectFit };
+        var contenido = new Grid
+        {
+            Padding = new Thickness(12),
+            RowDefinitions = { new RowDefinition(GridLength.Auto), new RowDefinition(GridLength.Star) }
+        };
+        contenido.Add(cerrar, 0, 0);
+        contenido.Add(imagen, 0, 1);
+        var visor = new ContentPage { BackgroundColor = Colors.Black, Content = contenido };
+        visor.Disappearing += (_, _) => _visorAbierto = false;
+        cerrar.Clicked += async (_, _) =>
+        {
+            cerrar.IsEnabled = false;
+            if (Navigation.ModalStack.LastOrDefault() == visor)
+                await Navigation.PopModalAsync();
+        };
+
+        try
+        {
+            await Navigation.PushModalAsync(visor);
+        }
+        catch (Exception ex)
+        {
+            _visorAbierto = false;
+            AppServices.Services.GetService<ILogger<RegistroControlDetallePage>>()?
+                .LogWarning(ex, "No se pudo abrir la vista de fotografía.");
+            await DisplayAlert("Fotografía", "No se pudo abrir la fotografía.", "Aceptar");
+        }
     }
 
     private void AplicarColorEstado(string estadoCodigo)
@@ -369,5 +420,6 @@ public partial class RegistroControlDetallePage : ContentPage
         bool EvidenciaCompleta,
         bool PuedeEditar,
         bool MostrarMiniaturas,
+        bool FotosSinEnlace,
         IReadOnlyCollection<FotoMiniaturaVisual> Miniaturas);
 }

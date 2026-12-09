@@ -117,6 +117,8 @@
                                                                TextColor="{StaticResource ColorPrimary}" />
                                                         <Label Style="{StaticResource MutedText}"><Label.FormattedText><FormattedString><Span Text="{Binding UbicacionTexto}" /><Span Text=" · " /><Span Text="{Binding FotosTexto}" /></FormattedString></Label.FormattedText></Label>
 
+                                                        <Label Text="Fotografías · toca para ampliar" Style="{StaticResource MutedText}" IsVisible="{Binding MostrarMiniaturas}" />
+                                                        <Label Text="Hay fotografías registradas, pero no se recibió un enlace válido para visualizarlas." Style="{StaticResource MutedText}" IsVisible="{Binding FotosSinEnlace}" />
                                                         <ScrollView Orientation="Horizontal"
                                                                     HorizontalScrollBarVisibility="Never"
                                                                     Margin="0,3,0,0"
@@ -125,17 +127,21 @@
                                                                                    BindableLayout.ItemsSource="{Binding Miniaturas}">
                                                                 <BindableLayout.ItemTemplate>
                                                                     <DataTemplate>
-                                                                        <Border WidthRequest="72"
-                                                                                HeightRequest="72"
+                                                                        <Border WidthRequest="88"
+                                                                                HeightRequest="88"
                                                                                 Padding="0"
                                                                                 Stroke="{StaticResource ColorBorder}"
                                                                                 StrokeThickness="1"
                                                                                 StrokeShape="RoundRectangle 9"
                                                                                 BackgroundColor="White">
-                                                                            <Image Source="{Binding Fuente}"
+                                                                            <Border.GestureRecognizers>
+                                                                                <TapGestureRecognizer Tapped="OnFotoTapped" CommandParameter="{Binding .}" />
+                                                                            </Border.GestureRecognizers>
+                                                                            <Image SemanticProperties.Description="Fotografía de evidencia. Toca para ampliar."
+                                                                                   Source="{Binding Fuente}"
                                                                                    Aspect="AspectFill"
-                                                                                   WidthRequest="72"
-                                                                                   HeightRequest="72" />
+                                                                                   WidthRequest="88"
+                                                                                   HeightRequest="88" />
                                                                         </Border>
                                                                     </DataTemplate>
                                                                 </BindableLayout.ItemTemplate>
