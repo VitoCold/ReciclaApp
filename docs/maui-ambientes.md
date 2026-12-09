@@ -11,6 +11,9 @@ No se modifica ni vuelve a publicar la API. No se incluye un token, contraseña 
 ## Archivado E2E en Visual Studio
 Seleccionar Release y Android, compilar y usar Archivar. E2E es el ambiente por defecto de Release durante este sprint; no requiere configurar la URL PRD. El login muestra la versión instalada de la aplicación mediante AppInfo.Current.VersionString, sin identificar visualmente el ambiente. PRD se selecciona exclusivamente de forma explícita.
 
+## Compatibilidad Android y distribución
+El mínimo de instalación es Android 14 (API 34). Se conserva net9.0-android como framework objetivo; no se limita la versión máxima del sistema operativo. Los dispositivos con Android 13 o anterior no podrán instalar esta versión. AndroidPackageFormats=apk genera un APK para distribución directa, en lugar de AAB. Firmar con el mismo keystore para actualizar instalaciones existentes. Antes de distribuir, comprobar instalación, login, permisos de cámara y GPS, evidencias y flujo E2E en Android 14 y versiones posteriores. La configuración no equivale a una prueba de compatibilidad ejecutada.
+
 ## Compilación (PowerShell, desde la raíz)
 
 ```powershell
