@@ -13,8 +13,13 @@
 
 		<ApplicationTitle>GIRA</ApplicationTitle>
 		<ApplicationId>com.companyname.reciclaapp</ApplicationId>
-		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+		<!-- Major/minor se cambian solo al decidir una nueva serie de versiones. -->
+		<GiraMajorVersion>1</GiraMajorVersion>
+		<GiraMinorVersion>0</GiraMinorVersion>
+		<ApplicationDisplayVersion>$(GiraMajorVersion).$(GiraMinorVersion).0</ApplicationDisplayVersion>
 		<ApplicationVersion>1</ApplicationVersion>
+		<!-- Visual Studio debe invocar MSBuild aunque solo haya cambiado HEAD. -->
+		<DisableFastUpToDateCheck Condition="'$(TargetFramework)' == 'net9.0-android'">true</DisableFastUpToDateCheck>
 		<WindowsPackageType>None</WindowsPackageType>
 
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
@@ -41,6 +46,91 @@
 		<Error Condition="'$(GiraEnvironment)' != 'DEV' And '$(GiraEnvironment)' != 'E2E' And '$(GiraEnvironment)' != 'PRD'" Text="GiraEnvironment debe ser DEV, E2E o PRD." />
 		<Error Condition="'$(GiraApiBaseUrl)' == ''" Text="Configura GiraApiBaseUrl o GIRA_PRD_API_URL con la URL base de producción antes de compilar PRD." />
 		<Error Condition="'$(GiraEnvironment)' != 'DEV' And !$([System.String]::Copy('$(GiraApiBaseUrl)').StartsWith('https://'))" Text="E2E y PRD requieren HTTPS." />
+	</Target>
+
+	<!-- Calcular antes de que Android capture las propiedades del manifiesto. -->
+	<Target Name="CalculateGiraVersion"
+	        BeforeTargets="PrepareForBuild;_GetAndroidPackageName;_GenerateJavaStubs"
+	        Condition="'$(DesignTimeBuild)' != 'true' And '$(TargetFramework)' == 'net9.0-android'">
+		<Exec Command="git rev-parse --is-shallow-repository"
+		      WorkingDirectory="$(MSBuildProjectDirectory)" ConsoleToMSBuild="true"
+		      StandardOutputImportance="Low">
+			<Output TaskParameter="ConsoleOutput" PropertyName="_GiraShallow" />
+		</Exec>
+		<Error Condition="'$(_GiraShallow)' != 'false'"
+		       Text="GIRA requiere el historial completo de Git para versionar. Ejecuta git fetch --unshallow si el clon es superficial." />
+		<Exec Command="git rev-list --first-parent --count HEAD"
+		      WorkingDirectory="$(MSBuildProjectDirectory)" ConsoleToMSBuild="true"
+		      StandardOutputImportance="Low">
+			<Output TaskParameter="ConsoleOutput" PropertyName="_GiraRevision" />
+		</Exec>
+		<Error Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(_GiraRevision)', '^[1-9][0-9]* Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#0753B7" />
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#0753B7" BaseSize="128,128" />
+		<MauiImage Include="Resources\Images\*" />
+		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
+		<MauiFont Include="Resources\Fonts\*" />
+		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="9.0.8" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Recicla.Shared\Recicla.Shared.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="Dictionaries\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiXaml Update="Pages\DetalleRegistroDetallePage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\DetalleRegistroDisposicionPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\DetalleRegistroResiduosPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\DetalleResiduoDetallePage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\DetalleResiduoFotosPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\InicioRegistroPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\LoginPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\PerfilPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\RegistrarResiduoPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\RegistrosPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Resources\Styles\ResiduosStyles.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	</ItemGroup>
+
+</Project>
+))"
+		       Text="No se pudo calcular un contador válido de revisiones Git para GIRA." />
+		<Error Condition="$(_GiraRevision) &gt; 2100000000"
+		       Text="El contador supera el límite admitido por Android." />
+		<PropertyGroup>
+			<ApplicationDisplayVersion>$(GiraMajorVersion).$(GiraMinorVersion).$(_GiraRevision)</ApplicationDisplayVersion>
+			<ApplicationVersion>$(_GiraRevision)</ApplicationVersion>
+		</PropertyGroup>
+		<Message Importance="High" Text="GIRA: versión $(ApplicationDisplayVersion), código Android $(ApplicationVersion)." />
 	</Target>
 
 	<ItemGroup>

@@ -19,7 +19,7 @@ $env:GIRA_PRD_API_URL = "https://HOST-PRD/RUTA/"
 dotnet build .\ReciclaApp\ReciclaApp.csproj -f net9.0-android -c Release -p:GiraEnvironment=PRD
 ```
 
-Sustituye el ejemplo por la dirección PRD confirmada. El valor debe ser la base de la aplicación, no /api/auth/login. La barra final se normaliza. Para Visual Studio, inicia desde una terminal que ya tenga la variable definida o pasa la propiedad MSBuild. Para distribuir, firma el APK con el keystore existente y aumenta ApplicationVersion respecto de la versión instalada. No se almacenan las claves de firma.
+Sustituye el ejemplo por la dirección PRD confirmada. El valor debe ser la base de la aplicación, no /api/auth/login. La barra final se normaliza. Para Visual Studio, inicia desde una terminal que ya tenga la variable definida o pasa la propiedad MSBuild. Para distribuir, firma el APK con el keystore existente y verifica que ApplicationVersion sea superior al de la versión instalada. El contador se calcula automáticamente para Android; consulta [versionamiento](maui-versionamiento.md). No se almacenan las claves de firma.
 
 ## Antes de distribuir
 Verificar que la URL y el certificado son válidos, login con cuenta PRD autorizada, permisos, fotos de registros (incluidas las rutas /uploads/ con prefijo IIS), GPS, cierre de sesión y flujo integral. La configuración no verifica conectividad por sí sola. No se ha ejecutado compilación Android desde este entorno.
