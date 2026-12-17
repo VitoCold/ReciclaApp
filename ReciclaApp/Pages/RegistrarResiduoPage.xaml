@@ -50,9 +50,9 @@
                             </Border>
                         </VerticalStackLayout>
                         <VerticalStackLayout Spacing="5">
-                            <Label Text="Observación (opcional)" Style="{StaticResource FieldLabel}" />
+                            <Label Text="Lugar *" Style="{StaticResource FieldLabel}" />
                             <Border Style="{StaticResource FormInput}">
-                                <Editor x:Name="ObservacionEditor" Placeholder="Detalle adicional del residuo" AutoSize="TextChanges" BackgroundColor="Transparent" FontSize="15" MinimumHeightRequest="76" MaximumHeightRequest="140" />
+                                <Editor x:Name="ObservacionEditor" Placeholder="Indica el lugar donde se generó el residuo" AutoSize="TextChanges" BackgroundColor="Transparent" FontSize="15" MinimumHeightRequest="76" MaximumHeightRequest="140" />
                             </Border>
                         </VerticalStackLayout>
                     </VerticalStackLayout>
