@@ -314,7 +314,7 @@ public partial class ReportesPage : ContentPage
             $"Ret. {x.Retirado:0.###} {x.Unidad}",
             $"Saldo {x.Saldo:0.###} {x.Unidad}",
             evidencia,
-            string.IsNullOrWhiteSpace(x.Observacion) ? string.Empty : $"Obs.: {x.Observacion}",
+            string.IsNullOrWhiteSpace(x.Observacion) ? string.Empty : $"Lugar: {x.Observacion}",
             !string.IsNullOrWhiteSpace(x.Observacion));
     }
 

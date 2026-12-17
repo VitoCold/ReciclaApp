@@ -363,6 +363,14 @@ public partial class RegistrarResiduoPage : ContentPage
             return;
         }
 
+        var lugar = ObservacionEditor.Text?.Trim();
+        if (string.IsNullOrWhiteSpace(lugar))
+        {
+            MostrarError("Ingresa el lugar donde se generó el residuo.");
+            ObservacionEditor.Focus();
+            return;
+        }
+
         if (!TieneUbicacion && !await CapturarUbicacionAutomaticaAsync())
         {
             MostrarError("No se pudo obtener la ubicación GPS automáticamente. Verifica el permiso de ubicación y que el GPS esté activo, luego vuelve a guardar.");
@@ -386,9 +394,6 @@ public partial class RegistrarResiduoPage : ContentPage
         {
             var apiClient = AppServices.Services.GetRequiredService<IReciclaApiClient>();
             var evidenciaApi = AppServices.Services.GetRequiredService<IRegistroResiduoEvidenciaApiClient>();
-            var observacion = string.IsNullOrWhiteSpace(ObservacionEditor.Text)
-                ? null
-                : ObservacionEditor.Text.Trim();
 
             Guid registroResiduoId;
             if (eraEdicion && Guid.TryParse(RegistroResiduoId, out var existenteId))
@@ -396,7 +401,7 @@ public partial class RegistrarResiduoPage : ContentPage
                 var request = new ActualizarRegistroResiduoRequest(
                     UnidadMedidaId: _unidadSeleccionada.UnidadMedidaId,
                     Cantidad: cantidad,
-                    Observacion: observacion);
+                    Observacion: lugar);
 
                 await apiClient.ActualizarResiduoAsync(registroId, existenteId, request);
                 registroResiduoId = existenteId;
@@ -415,7 +420,7 @@ public partial class RegistrarResiduoPage : ContentPage
                     ResiduoId: residuo.ResiduoId,
                     UnidadMedidaId: _unidadSeleccionada.UnidadMedidaId,
                     Cantidad: cantidad,
-                    Observacion: observacion);
+                    Observacion: lugar);
 
                 var creado = await apiClient.AgregarResiduoAsync(registroId, request);
                 registroResiduoId = creado.RegistroResiduoId;
