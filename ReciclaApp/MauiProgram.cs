@@ -19,6 +19,7 @@ namespace ReciclaApp
 
             var apiSettings = GiraApiSettings.Load();
             builder.Services.AddSingleton(apiSettings);
+            builder.Services.AddSingleton<Offline.OfflineStoreFactory>();
             builder.Services.AddSingleton(new HttpClient
             {
                 BaseAddress = apiSettings.BaseAddress,
