@@ -76,8 +76,11 @@ public partial class RegistrarResiduoPage : ContentPage
                 return;
             }
 
-            var apiClient = AppServices.Services.GetRequiredService<IReciclaApiClient>();
-            _catalogos = await apiClient.ObtenerCatalogosAsync();
+            var catalogService = AppServices.Services.GetRequiredService<ReciclaApp.Offline.OfflineCatalogService>();
+            var snapshot = await catalogService.GetAsync();
+            _catalogos = snapshot.Data;
+            if (snapshot.FromCache)
+                await DisplayAlert("Maestros locales", $"Sin conexión al servidor. Catálogos del {snapshot.DownloadedUtc.ToLocalTime():dd/MM/yyyy HH:mm}.", "Aceptar");
 
             TipoResiduoPicker.ItemsSource = _catalogos.TiposResiduo.ToList();
             ResiduoPicker.ItemsSource = Array.Empty<ResiduoCatalogoDto>();
