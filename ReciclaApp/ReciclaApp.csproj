@@ -43,6 +43,11 @@
 		<GiraApiBaseUrl Condition="'$(GiraApiBaseUrl)' == '' And '$(GiraEnvironment)' == 'DEV' And $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">http://10.0.2.2:5298/</GiraApiBaseUrl>
 		<GiraApiBaseUrl Condition="'$(GiraApiBaseUrl)' == '' And '$(GiraEnvironment)' == 'DEV'">http://localhost:5298/</GiraApiBaseUrl>
 	</PropertyGroup>
+	<PropertyGroup Condition="'$(TargetFramework)' == 'net9.0-android'">
+		<GiraCleartext>false</GiraCleartext>
+		<GiraCleartext Condition="'$(GiraEnvironment)' == 'DEV'">true</GiraCleartext>
+		<AndroidManifestPlaceholders>$(AndroidManifestPlaceholders);giraCleartext=$(GiraCleartext)</AndroidManifestPlaceholders>
+	</PropertyGroup>
 	<ItemGroup>
 		<AssemblyMetadata Include="GiraEnvironment" Value="$(GiraEnvironment)" />
 		<AssemblyMetadata Include="GiraApiBaseUrl" Value="$(GiraApiBaseUrl)" />
