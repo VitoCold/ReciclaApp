@@ -190,7 +190,7 @@ public partial class RegistroControlDetallePage : ContentPage
             catalogo?.Nombre ?? "Residuo",
             clasificacion?.Nombre ?? "Sin clasificación",
             $"{residuo.Cantidad:0.###} {unidad?.Codigo ?? string.Empty}".Trim(),
-            string.IsNullOrWhiteSpace(residuo.Observacion) ? "Sin observación" : residuo.Observacion,
+            string.IsNullOrWhiteSpace(residuo.Observacion) ? "Lugar no registrado" : $"Lugar: {residuo.Observacion}",
             ubicacionTexto,
             fotosTexto,
             evidenciaCompleta ? "Evidencia completa" : "Evidencia pendiente",
