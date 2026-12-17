@@ -81,7 +81,7 @@ public partial class DetalleRegistroResiduosPage : ContentPage
                         : Color.FromArgb("#E8F7EE"),
                     TryColor(clasificacion?.ColorHex) ?? Color.FromArgb("#079542"),
                     $"{residuo.Cantidad:0.###} {unidad?.Codigo ?? string.Empty}".Trim(),
-                    residuo.Observacion,
+                    string.IsNullOrWhiteSpace(residuo.Observacion) ? "Lugar no registrado" : $"Lugar: {residuo.Observacion}",
                     residuo.Fotos.Count == 1 ? "1 foto" : $"{residuo.Fotos.Count} fotos"));
             }
 
